@@ -5,25 +5,39 @@ import { Button } from '@blinkdotnew/ui';
 
 const certifications = [
   {
-    name: 'Machine Learning Specialization',
-    issuer: 'Stanford Online / Coursera',
-    date: 'Dec 2024',
-    link: '#',
+    name: 'Generative AI for Software Development',
+    issuer: 'IBM',
+    date: 'Resume Credential',
+    link: '',
     image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800&auto=format&fit=crop&q=60'
   },
   {
-    name: 'Advanced Python for Data Science',
+    name: 'Classifying Data using IBM Granite',
     issuer: 'IBM',
-    date: 'Oct 2024',
-    link: '#',
+    date: 'Resume Credential',
+    link: '',
     image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=60'
   },
   {
-    name: 'Full Stack Development',
-    issuer: 'Udemy',
-    date: 'Aug 2024',
-    link: '#',
+    name: 'Postman API Fundamentals - Student Expert',
+    issuer: 'Postman',
+    date: 'Resume Credential',
+    link: '',
     image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&auto=format&fit=crop&q=60'
+  },
+  {
+    name: 'SQL Bootcamp',
+    issuer: 'Udemy',
+    date: 'Resume Credential',
+    link: '',
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&auto=format&fit=crop&q=60'
+  },
+  {
+    name: 'HTML, CSS, JavaScript, PHP',
+    issuer: 'Infosys Springboard',
+    date: 'Resume Credential',
+    link: '',
+    image: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&auto=format&fit=crop&q=60'
   }
 ];
 
@@ -80,11 +94,15 @@ export const Certifications = () => {
                     <Calendar className="w-3 h-3" />
                     {cert.date}
                   </div>
-                  <Button variant="ghost" size="sm" asChild className="gap-2 text-xs">
-                    <a href={cert.link} target="_blank" rel="noreferrer">
-                      View <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </Button>
+                  {cert.link ? (
+                    <Button variant="ghost" size="sm" asChild className="gap-2 text-xs">
+                      <a href={cert.link} target="_blank" rel="noreferrer">
+                        View <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </Button>
+                  ) : (
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-primary/70">Listed on Resume</span>
+                  )}
                 </div>
               </div>
             </motion.div>

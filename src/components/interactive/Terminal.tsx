@@ -5,11 +5,11 @@ import { cn } from '@/lib/utils';
 
 const COMMANDS = {
   help: 'Available commands: about, skills, projects, github, contact, clear, exit',
-  about: 'Preetham H S: AIML Engineer & Backend Developer focused on intelligent systems.',
-  skills: 'Tech Radar: Python, Java, React, Node.js, ML, OpenCV, NLP, LangChain.',
-  projects: 'Featured: Eye Tracking System, F1 Prediction Model, AI Document Platform.',
+  about: 'Preetham H S: AI/ML engineering student focused on full stack engineering, real-time systems, generative AI, computer vision, and healthcare innovation.',
+  skills: 'Tech Radar: Python, Java, React, Node.js, Express, MongoDB, MySQL, NLP, RAG, LLMs, OpenCV, Streamlit.',
+  projects: 'Featured: Real-Time Gaze Estimation, F1 Prediction League, AI Village Health Companion, AI Document Intelligence, Mental Wellness Platform, Minecraft Mods.',
   github: 'Profile: https://github.com/preetham-hs-2005',
-  contact: 'Email: preetham.hs@email.com | LinkedIn: preetham-hs-2005',
+  contact: 'Email: preetham.achar30@gmail.com | LinkedIn: https://www.linkedin.com/in/preetham-h-s-831a30299',
 };
 
 export const Terminal = () => {
@@ -42,7 +42,7 @@ export const Terminal = () => {
       newHistory.push({ type: 'resp', text: COMMANDS[cmd as keyof typeof COMMANDS] });
       setHistory(newHistory);
     } else {
-      newHistory.push({ type: 'resp', text: \`Command not found: \${cmd}. Type "help" for assistance.\` });
+      newHistory.push({ type: 'resp', text: `Command not found: ${cmd}. Type "help" for assistance.` });
       setHistory(newHistory);
     }
 

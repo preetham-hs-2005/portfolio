@@ -12,7 +12,6 @@ import Contact from '@/components/sections/Contact';
 import Footer from '@/components/layout/Footer';
 import AIAssistant from '@/components/interactive/AIAssistant';
 import Terminal from '@/components/interactive/Terminal';
-import TelemetryOverlay from '@/components/layout/TelemetryOverlay';
 
 const Home = () => {
   const { scrollYProgress } = useScroll();
@@ -47,7 +46,6 @@ const Home = () => {
       {/* Floating Tools */}
       <AIAssistant />
       <Terminal />
-      <TelemetryOverlay />
     </div>
   );
 };

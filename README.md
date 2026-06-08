@@ -57,3 +57,27 @@ The detection happens during the `npm run lint` command, which will:
 - Integrate seamlessly with your development workflow
 
 This prevents runtime CSS issues where Tailwind classes reference undefined CSS variables.
+
+## Deploying On Vercel
+
+This project is a standard Vite app, so Vercel can deploy it with the default static settings.
+
+### Vercel Settings
+
+- **Framework Preset**: Vite
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Install Command**: `npm install`
+- **Root Directory**: `./` (leave default if the repo root contains `package.json`)
+
+### What You Need To Update
+
+1. Push the latest code to GitHub.
+2. Make sure your resume file is in `public/Preetham_HS_Resume.pdf`.
+3. Keep the same filename if you want the download link to keep working after updates.
+4. If you change your image, replace `public/1780943736768.png` with the new file and keep the same name or update the hero image path.
+
+### Optional
+
+- If you use environment variables later, add them in the Vercel project settings under Environment Variables.
+- If you add client-side routes in the future, Vercel usually handles Vite SPAs automatically, but you can keep a fallback rewrite if needed.

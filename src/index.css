@@ -34,7 +34,7 @@
 }
 
 :root {
-  /* Futuristic AI + F1 Dark Theme (Primary Colors) */
+  /* Futuristic AI dark theme */
   --background: 230 64% 5%;
   --foreground: 0 0% 100%;
   
@@ -65,16 +65,6 @@
   
   --radius: 0.75rem;
 
-  /* Custom F1 Colors */
-  --f1-red: 0 100% 50%;
-  --f1-black: 0 0% 5%;
-}
-
-/* F1 Mode Specific Tokens (to be applied via .theme-f1) */
-.theme-f1 {
-  --primary: 0 100% 50%; /* Ferrari Red */
-  --ring: 0 100% 50%;
-  --accent: 0 0% 100%;
 }
 
 @layer utilities {

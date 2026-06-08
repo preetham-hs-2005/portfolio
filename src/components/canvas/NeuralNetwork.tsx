@@ -1,12 +1,11 @@
-import React, { useMemo, useRef } from 'react';
+import React, { Suspense, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Points, PointMaterial } from '@react-three/drei';
 import * as THREE from 'three';
-import { useTheme } from '@/context/ThemeContext';
+import { cn } from '@/lib/utils';
 
 const ParticleField = () => {
   const ref = useRef<THREE.Points>(null!);
-  const { mode } = useTheme();
   
   // Generate particles
   const [positions, colors] = useMemo(() => {
@@ -29,9 +28,8 @@ const ParticleField = () => {
   }, []);
 
   useFrame((state, delta) => {
-    const speed = mode === 'f1' ? 5 : 1;
-    ref.current.rotation.x -= (delta / 10) * speed;
-    ref.current.rotation.y -= (delta / 15) * speed;
+    ref.current.rotation.x -= delta / 10;
+    ref.current.rotation.y -= delta / 15;
   });
 
   return (
@@ -51,12 +49,10 @@ const ParticleField = () => {
 };
 
 export const NeuralNetwork = () => {
-  const { mode } = useTheme();
-  
   return (
     <div className={cn(
       "absolute inset-0 z-0 transition-all duration-1000",
-      mode === 'f1' ? "opacity-60 saturate-200" : "opacity-40"
+      "opacity-40"
     )}>
       <Canvas camera={{ position: [0, 0, 1] }}>
         <Suspense fallback={null}>
@@ -66,7 +62,4 @@ export const NeuralNetwork = () => {
     </div>
   );
 };
-
-import { Suspense } from 'react';
-import { cn } from '@/lib/utils';
 export default NeuralNetwork;

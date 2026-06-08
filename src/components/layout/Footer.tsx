@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, Twitter, ChevronUp } from 'lucide-react';
+import { Github, Linkedin, Mail, ChevronUp } from 'lucide-react';
 import { Button } from '@blinkdotnew/ui';
 
 export const Footer = () => {
@@ -21,7 +21,7 @@ export const Footer = () => {
             whileInView={{ opacity: 1 }}
             className="font-display font-bold text-xl tracking-tighter"
           >
-            PREETHAM<span className="text-primary">.AI</span>
+            PREETHAM
           </motion.div>
           <p className="text-sm text-muted-foreground max-w-xs text-center md:text-left">
             Building intelligent systems that transform ideas into real-world solutions.
@@ -31,11 +31,11 @@ export const Footer = () => {
         <div className="flex flex-col items-center gap-6">
           <div className="flex items-center gap-4">
             <SocialIcon icon={<Github className="w-5 h-5" />} href="https://github.com/preetham-hs-2005" label="GitHub" />
-            <SocialIcon icon={<Linkedin className="w-5 h-5" />} href="https://linkedin.com/in/preetham-hs-2005" label="LinkedIn" />
-            <SocialIcon icon={<Mail className="w-5 h-5" />} href="mailto:preetham.hs@email.com" label="Email" />
+            <SocialIcon icon={<Linkedin className="w-5 h-5" />} href="https://www.linkedin.com/in/preetham-h-s-831a30299" label="LinkedIn" />
+            <SocialIcon icon={<Mail className="w-5 h-5" />} href="mailto:preetham.achar30@gmail.com" label="Email" />
           </div>
           <div className="text-[10px] font-mono text-muted-foreground/50 tracking-widest uppercase">
-            Built by Preetham H S • AI | Backend | Innovation
+            Built by Preetham | AI | Full Stack | Innovation
           </div>
         </div>
 

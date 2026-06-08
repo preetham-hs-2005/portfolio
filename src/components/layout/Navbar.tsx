@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Cpu, Trophy, Terminal as TerminalIcon, Github, Linkedin, Mail } from 'lucide-react';
-import { useTheme } from '@/context/ThemeContext';
+import { Menu, X, Cpu } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Button } from '@blinkdotnew/ui';
 
 const navLinks = [
   { name: 'About', href: '#about' },
@@ -16,7 +14,6 @@ const navLinks = [
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { mode, toggleF1Mode } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,7 +42,7 @@ export const Navbar = () => {
             <Cpu className="w-6 h-6 text-primary relative z-10" />
           </div>
           <span className="font-display font-bold text-xl tracking-tighter">
-            PREETHAM<span className="text-primary">.AI</span>
+            PREETHAM
           </span>
         </motion.div>
 
@@ -61,23 +58,6 @@ export const Navbar = () => {
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
             </a>
           ))}
-          
-          <div className="h-6 w-px bg-white/10 mx-2" />
-
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={toggleF1Mode}
-            className={cn(
-              'gap-2 font-display uppercase tracking-wider text-[10px] font-bold px-3 py-1 rounded-full border transition-all',
-              mode === 'f1' 
-                ? 'bg-red-600 border-red-500 text-white hover:bg-red-700 neon-border' 
-                : 'bg-white/5 border-white/10 text-muted-foreground hover:text-primary hover:border-primary'
-            )}
-          >
-            {mode === 'f1' ? <Trophy className="w-3 h-3" /> : <TerminalIcon className="w-3 h-3" />}
-            {mode === 'f1' ? 'F1 Mode ON' : 'Enable F1 Mode'}
-          </Button>
         </div>
 
         {/* Mobile Toggle */}
@@ -109,15 +89,6 @@ export const Navbar = () => {
                   {link.name}
                 </a>
               ))}
-              <Button
-                onClick={() => {
-                  toggleF1Mode();
-                  setIsOpen(false);
-                }}
-                className={mode === 'f1' ? 'bg-red-600' : ''}
-              >
-                {mode === 'f1' ? 'Switch to AI Mode' : 'Switch to F1 Mode'}
-              </Button>
             </div>
           </motion.div>
         )}

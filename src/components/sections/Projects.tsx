@@ -32,7 +32,7 @@ export const Projects = () => {
             whileInView={{ opacity: 1 }}
             className="text-muted-foreground max-w-sm text-sm"
           >
-            A collection of engineering projects focused on AI, Computer Vision, and high-performance backend systems.
+            A collection of engineering projects across full stack platforms, real-time systems, generative AI, computer vision, and healthcare innovation.
           </motion.p>
         </div>
 
@@ -81,6 +81,9 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
         </div>
 
         <div className="space-y-3">
+          <div className="text-[10px] font-bold uppercase tracking-widest text-primary/80">
+            {project.category}
+          </div>
           <h3 className="text-2xl md:text-3xl font-display font-bold group-hover:text-primary transition-colors">
             {project.title}
           </h3>
@@ -113,33 +116,30 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
               View Source
             </a>
           </Button>
-          <Button variant="ghost" size="sm" className="gap-2 text-xs hover:bg-white/5 text-primary">
-            Explore Details
-            <ArrowUpRight className="w-4 h-4" />
+          <Button variant="ghost" size="sm" asChild className="gap-2 text-xs hover:bg-white/5 text-primary">
+            <a href={project.github} target="_blank" rel="noreferrer">
+              Explore Details
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
           </Button>
         </div>
       </div>
 
       {/* Card Image / Viz Area */}
       <div className={cn(
-        "relative w-full aspect-video md:aspect-square md:w-1/3 rounded-2xl glass border border-white/5 overflow-hidden flex items-center justify-center group-hover:border-primary/20 transition-all",
-        !project.isFlagship && "md:w-full"
+        "relative w-full min-h-[190px] md:min-h-[220px] md:w-1/3 rounded-2xl glass border border-white/5 overflow-hidden flex items-center justify-center group-hover:border-primary/20 transition-all",
+        !project.isFlagship && "md:w-full md:min-h-[180px]"
       )}>
         <div 
           className="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity"
           style={{ background: `radial-gradient(circle at center, ${project.color}, transparent)` }}
         />
-        <div className="relative z-10 flex flex-col items-center gap-4">
-          <Icon className="w-16 h-16 opacity-20 group-hover:opacity-50 group-hover:scale-110 transition-all duration-500" style={{ color: project.color }} />
+        <div className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
+          <Icon className="w-10 h-10 opacity-25 group-hover:opacity-60 group-hover:scale-110 transition-all duration-500" style={{ color: project.color }} />
           <div className="flex flex-col items-center gap-1">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">Impact Metric</span>
-            <span className="text-lg font-display font-bold text-white/80">{project.impact}</span>
+            <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/50">Impact Metric</span>
+            <span className="text-sm font-display font-bold text-white/80 leading-tight">{project.impact}</span>
           </div>
-          {project.id === 'eye-tracking' && (
-            <div className="mt-4 px-4 py-2 rounded-full glass border border-primary/20 text-[8px] font-bold uppercase tracking-widest text-primary animate-pulse">
-              Live Demo Ready
-            </div>
-          )}
         </div>
         
         {/* Animated Scan Line */}

@@ -1,58 +1,97 @@
-import { Eye, Trophy, Bot, Pickaxe, Scale, Library } from 'lucide-react';
+import { Bot, Eye, HeartPulse, Pickaxe, Stethoscope, Trophy } from 'lucide-react';
 
 export const projects = [
   {
     id: 'eye-tracking',
-    title: 'Eye Tracking System',
-    description: 'Real-time eye tracking and gaze estimation system using Computer Vision and Machine Learning.',
+    title: 'Real-Time Gaze Estimation System',
+    category: 'Computer Vision & AI',
+    description: 'Real-time gaze estimation system using computer vision and machine learning for attention analytics and accessibility workflows.',
     icon: Eye,
     color: '#00D4FF',
-    tags: ['Python', 'OpenCV', 'ML', 'NumPy'],
+    tags: ['Python', 'OpenCV', 'MediaPipe', 'ML'],
     features: [
-      'Eye detection & Face tracking',
-      'Gaze estimation with ML',
+      'Eye movement prediction',
+      'Optimized preprocessing pipeline',
       'Real-time webcam processing',
-      'OpenCV based tracking'
+      'Low-latency gaze analysis'
     ],
     isFlagship: true,
-    impact: '98% accuracy in detection',
-    github: 'https://github.com/preetham-hs-2005'
+    impact: 'Real-time gaze estimation',
+    github: 'https://github.com/preetham-hs-2005/Implementation-of-a-Real-Time-Gaze-Estimation-System.git'
   },
   {
     id: 'f1-prediction',
-    title: 'F1 Prediction System',
-    description: 'Machine Learning based Formula 1 race outcome prediction system with telemetry UI.',
+    title: 'F1 Prediction League Platform',
+    category: 'Full Stack Platform',
+    description: 'Formula 1 race outcome prediction and league platform with analytics, leaderboard flows, and telemetry-inspired UI.',
     icon: Trophy,
     color: '#FF1E56',
-    tags: ['Python', 'Pandas', 'ML', 'Scikit-Learn'],
+    tags: ['React', 'Node.js', 'Python', 'ML'],
     features: [
       'Race winner prediction',
-      'Historical analytics dashboard',
-      'Team & Driver performance analysis',
-      'Telemetry-inspired UI'
+      'Prediction league workflows',
+      'Team & driver performance analysis',
+      'Analytics dashboard'
     ],
-    impact: 'Predicting with 85% confidence',
-    github: 'https://github.com/preetham-hs-2005'
+    isFlagship: true,
+    impact: 'Predictive race insights',
+    github: 'https://github.com/preetham-hs-2005/f1-predict.git'
+  },
+  {
+    id: 'village-health',
+    title: 'AI Village Health Companion',
+    category: 'Voice AI + LLM',
+    description: 'Developed a multilingual AI-powered healthcare companion for rural users featuring voice interaction, symptom understanding, local LLM inference through Ollama, and multilingual health guidance generation.',
+    icon: Stethoscope,
+    color: '#2DD4BF',
+    tags: ['Python', 'Streamlit', 'Ollama', 'LLaMA3', 'gTTS'],
+    features: [
+      'Voice input and speech-to-text',
+      'Local LLM processing',
+      'Multilingual response generation',
+      'Offline-capable health guidance'
+    ],
+    impact: 'Rural health guidance',
+    github: 'https://github.com/VishwaMohan7/AI-village-health-companion.git'
   },
   {
     id: 'rag-chatbot',
     title: 'AI Document Intelligence',
-    description: 'RAG platform for intelligent document querying using semantic search and LLMs.',
+    category: 'RAG & Retrieval Systems',
+    description: 'RAG platform for intelligent document querying using semantic search, retrieved context, and LLM-grounded answers.',
     icon: Bot,
     color: '#7B61FF',
-    tags: ['Python', 'LangChain', 'VectorDB', 'OpenAI'],
+    tags: ['Python', 'LangChain', 'FAISS', 'OpenAI'],
     features: [
-      'PDF Intelligent Upload',
-      'Semantic Vector Search',
-      'Context-Aware AI Answers',
-      'Advanced Retrieval Layer'
+      'PDF intelligent upload',
+      'Semantic vector search',
+      'Context-aware AI answers',
+      'Advanced retrieval layer'
     ],
-    impact: 'Instant data retrieval from 1000+ pages',
-    github: 'https://github.com/preetham-hs-2005/RAG-ChatBot'
+    impact: 'Grounded document answers',
+    github: 'https://github.com/preetham-hs-2005/RAG-ChatBot.git'
+  },
+  {
+    id: 'mental-wellness',
+    title: 'Mental Wellness Healthcare Platform',
+    category: 'Healthcare SaaS',
+    description: 'Built a full-stack MERN mental wellness platform with therapist search, appointment scheduling, secure JWT authentication, scalable REST APIs, and role-based dashboards.',
+    icon: HeartPulse,
+    color: '#F472B6',
+    tags: ['MongoDB', 'Express.js', 'React', 'Node.js', 'JWT'],
+    features: [
+      'Therapist discovery',
+      'Appointment booking',
+      'Patient and therapist dashboards',
+      'Admin dashboard and secure user management'
+    ],
+    impact: 'Role-based wellness care',
+    github: 'https://github.com/preetham-hs-2005/Mental-Wellness-Healthcare.git'
   },
   {
     id: 'minecraft-mods',
     title: 'Minecraft Mods Collection',
+    category: 'Game Development',
     description: 'Custom gameplay enhancements developed using Java for the Minecraft ecosystem.',
     icon: Pickaxe,
     color: '#4ADE80',
@@ -62,46 +101,16 @@ export const projects = [
       'Performance enhancements',
       'Advanced mod architecture'
     ],
-    impact: 'Thousands of lines of Java code',
-    github: 'https://github.com/preetham-hs-2005'
-  },
-  {
-    id: 'cloud-legal',
-    title: 'Cloud Legal Advisor',
-    description: 'Cloud-based legal consultation platform with integrated AI assistant.',
-    icon: Scale,
-    color: '#FACC15',
-    tags: ['React', 'Firebase', 'Cloud Functions'],
-    features: [
-      'Legal AI Chatbot',
-      'Document Management',
-      'Appointment Scheduling'
-    ],
-    impact: 'Automating legal triage',
-    github: 'https://github.com/preetham-hs-2005'
-  },
-  {
-    id: 'library-mgmt',
-    title: 'Library Management System',
-    description: 'Enterprise Java application for modern library operations.',
-    icon: Library,
-    color: '#94A3B8',
-    tags: ['Java', 'Swing', 'MySQL'],
-    features: [
-      'Automated Book Reservation',
-      'Fine Calculation Logic',
-      'Admin Control Panel'
-    ],
-    impact: 'Digitalizing campus operations',
-    github: 'https://github.com/preetham-hs-2005'
+    impact: 'Java gameplay systems',
+    github: 'https://github.com/preetham-hs-2005/DeathShuffle-Mod.git'
   }
 ];
 
 export const skills = {
   frontend: ['React', 'Tailwind', 'JavaScript', 'HTML', 'CSS'],
-  backend: ['Node.js', 'Express', 'Firebase', 'Java'],
-  programming: ['Python', 'Java', 'JavaScript', 'C++'],
-  database: ['MongoDB', 'MySQL', 'PostgreSQL'],
-  aiml: ['Machine Learning', 'OpenCV', 'NLP', 'Generative AI'],
-  tools: ['Git', 'GitHub', 'Postman', 'Vercel']
+  backend: ['Node.js', 'Express', 'REST APIs', 'Java'],
+  programming: ['Python', 'Java', 'JavaScript', 'C'],
+  database: ['MongoDB', 'MySQL'],
+  aiml: ['NLP', 'Transformer Models', 'RAG', 'LLM Integration', 'OpenCV'],
+  tools: ['Git', 'GitHub', 'Postman', 'Streamlit', 'VS Code']
 };

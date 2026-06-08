@@ -1,29 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Github, Linkedin, Send, MessageCircle, MapPin, ExternalLink } from 'lucide-react';
+import { Download, Github, Linkedin, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { Button } from '@blinkdotnew/ui';
-import { cn } from '@/lib/utils';
-import { toast } from 'react-hot-toast';
 
 export const Contact = () => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate API call
-    await new Promise(r => setTimeout(r, 1500));
-    
-    toast.success('Message sent successfully! Preetham will get back to you soon.');
-    setIsSubmitting(false);
-    (e.target as HTMLFormElement).reset();
-  };
-
   return (
     <section id="contact" className="py-24 px-6 relative">
       <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-16 items-start">
           {/* Info Side */}
           <div className="space-y-12">
             <div className="space-y-4">
@@ -49,14 +33,14 @@ export const Contact = () => {
               <ContactInfoItem 
                 icon={<Mail />} 
                 label="Email" 
-                value="preetham.hs@email.com" 
-                href="mailto:preetham.hs@email.com" 
+                value="preetham.achar30@gmail.com" 
+                href="mailto:preetham.achar30@gmail.com" 
               />
               <ContactInfoItem 
                 icon={<Linkedin />} 
                 label="LinkedIn" 
-                value="preetham-hs-2005" 
-                href="https://linkedin.com/in/preetham-hs-2005" 
+                value="preetham-h-s-831a30299" 
+                href="https://www.linkedin.com/in/preetham-h-s-831a30299" 
               />
               <ContactInfoItem 
                 icon={<Github />} 
@@ -78,74 +62,42 @@ export const Contact = () => {
                 Currently looking for 2026 internships and collaborative AI/ML research projects. 
                 If you have a challenging problem to solve, let's talk.
               </p>
-              <Button variant="outline" className="w-fit rounded-xl gap-2 border-primary/20 hover:border-primary text-primary">
-                View Resume <ExternalLink size={14} />
+              <Button variant="outline" asChild className="w-fit rounded-xl gap-2 border-primary/20 hover:border-primary text-primary">
+                <a href="/Preetham_HS_Resume.pdf" download>
+                  Download Resume <Download size={14} />
+                </a>
               </Button>
             </div>
           </div>
 
-          {/* Form Side */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="glass-card p-8 md:p-12 rounded-[2.5rem] border-white/5 relative"
+            className="glass-card p-8 md:p-12 rounded-[2rem] border-white/5 relative overflow-hidden"
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Name</label>
-                  <input
-                    required
-                    type="text"
-                    placeholder="John Doe"
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-primary/50 transition-all"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Email</label>
-                  <input
-                    required
-                    type="email"
-                    placeholder="john@example.com"
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-primary/50 transition-all"
-                  />
-                </div>
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.16),transparent_45%)] pointer-events-none" />
+            <div className="relative space-y-8">
+              <div className="space-y-3">
+                <div className="text-primary font-bold text-sm uppercase tracking-widest">Direct Contact</div>
+                <h3 className="text-3xl md:text-4xl font-display font-bold tracking-tight">Preetham</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Reach me directly by email or LinkedIn for internships, AI/ML projects, healthcare platforms, and full-stack collaborations.
+                </p>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Subject</label>
-                <select className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-primary/50 transition-all appearance-none">
-                  <option className="bg-background">Internship Opportunity</option>
-                  <option className="bg-background">Project Collaboration</option>
-                  <option className="bg-background">General Inquiry</option>
-                  <option className="bg-background">Just Saying Hi!</option>
-                </select>
+              <div className="grid gap-4">
+                <QuickLink href="mailto:preetham.achar30@gmail.com" icon={<Mail />} label="Email" value="preetham.achar30@gmail.com" />
+                <QuickLink href="https://www.linkedin.com/in/preetham-h-s-831a30299" icon={<Linkedin />} label="LinkedIn" value="preetham-h-s-831a30299" />
+                <QuickLink href="https://github.com/preetham-hs-2005" icon={<Github />} label="GitHub" value="preetham-hs-2005" />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Message</label>
-                <textarea
-                  required
-                  rows={4}
-                  placeholder="Tell me about your project..."
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-primary/50 transition-all resize-none"
-                />
-              </div>
-
-              <Button
-                disabled={isSubmitting}
-                className="w-full py-8 rounded-2xl bg-primary text-primary-foreground text-lg font-bold gap-3 hover:neon-border transition-all"
-              >
-                {isSubmitting ? (
-                  <div className="w-6 h-6 border-2 border-background/30 border-t-background rounded-full animate-spin" />
-                ) : (
-                  <>
-                    Send Message
-                    <Send size={20} />
-                  </>
-                )}
+              <Button asChild className="w-full rounded-2xl py-6 gap-2 font-bold">
+                <a href="mailto:preetham.achar30@gmail.com">
+                  Email Preetham
+                  <Mail size={18} />
+                </a>
               </Button>
-            </form>
+            </div>
           </motion.div>
         </div>
       </div>
@@ -153,11 +105,28 @@ export const Contact = () => {
   );
 };
 
+const QuickLink = ({ icon, label, value, href }: { icon: React.ReactNode; label: string; value: string; href: string }) => (
+  <a
+    href={href}
+    target={href.startsWith('mailto:') ? undefined : '_blank'}
+    rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
+    className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 hover:border-primary/40 hover:bg-primary/5 transition-all"
+  >
+    <div className="w-10 h-10 rounded-xl glass border border-white/10 flex items-center justify-center text-primary">
+      {React.cloneElement(icon as React.ReactElement<{ size?: number }>, { size: 18 })}
+    </div>
+    <div className="min-w-0">
+      <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">{label}</div>
+      <div className="text-sm md:text-base font-medium truncate">{value}</div>
+    </div>
+  </a>
+);
+
 const ContactInfoItem = ({ icon, label, value, href }: { icon: React.ReactNode; label: string; value: string; href?: string }) => {
   const content = (
     <div className="flex items-center gap-6 group cursor-pointer">
       <div className="w-12 h-12 rounded-2xl glass border border-white/10 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:border-primary/50 transition-all duration-300">
-        {React.cloneElement(icon as React.ReactElement, { size: 20 })}
+        {React.cloneElement(icon as React.ReactElement<{ size?: number }>, { size: 20 })}
       </div>
       <div>
         <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50">{label}</div>

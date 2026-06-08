@@ -2,13 +2,21 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { NeuralNetwork } from '@/components/canvas/NeuralNetwork';
 import { Button } from '@blinkdotnew/ui';
-import { ChevronDown, ArrowRight, Download, Terminal as TerminalIcon, Github, Linkedin } from 'lucide-react';
+import { ChevronDown, ArrowRight, Download, Github, Linkedin } from 'lucide-react';
 
 const stats = [
-  { label: 'Projects Built', value: '15+' },
+  { label: 'Projects Built', value: '6' },
   { label: 'Technologies', value: '10+' },
-  { label: 'GitHub Repos', value: '25+' },
-  { label: 'Years Learning', value: '3+' },
+  { label: 'Internships', value: '2' },
+  { label: 'CGPA', value: '9.0' },
+];
+
+const story = [
+  'Full Stack Engineering',
+  'Real-Time Systems',
+  'Generative AI',
+  'Computer Vision',
+  'Healthcare Innovation'
 ];
 
 export const Hero = () => {
@@ -40,26 +48,24 @@ export const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-6xl md:text-8xl font-display font-bold leading-[0.9] tracking-tighter"
+              className="text-[clamp(3rem,7vw,7rem)] font-display font-bold leading-[0.9] tracking-tighter whitespace-nowrap"
             >
-              PREETHAM <br />
-              <span className="text-primary italic">H S</span>
+              PREETHAM <span className="text-primary italic">H S</span>
             </motion.h1>
             
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="flex flex-wrap gap-4 text-xl md:text-2xl font-medium text-muted-foreground"
+              className="flex flex-wrap gap-3 text-sm md:text-base font-medium text-muted-foreground"
             >
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-primary" />
-                AI/ML Engineer
-              </span>
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-accent" />
-                Backend Developer
-              </span>
+              {story.map((item, index) => (
+                <span key={item} className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-primary" />
+                  {item}
+                  {index < story.length - 1 && <span className="text-primary/50">/</span>}
+                </span>
+              ))}
             </motion.div>
 
             <motion.p
@@ -79,13 +85,17 @@ export const Hero = () => {
             transition={{ duration: 0.5, delay: 0.4 }}
             className="flex flex-wrap gap-4"
           >
-            <Button size="lg" className="rounded-full px-8 gap-2 group relative overflow-hidden bg-primary text-primary-foreground hover:neon-border transition-all">
-              Explore Projects
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <Button size="lg" asChild className="rounded-full px-8 gap-2 group relative overflow-hidden bg-primary text-primary-foreground hover:neon-border transition-all">
+              <a href="#projects">
+                Explore Projects
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
             </Button>
-            <Button variant="outline" size="lg" className="rounded-full px-8 gap-2 glass border-white/10 hover:border-primary transition-all">
-              <Download className="w-4 h-4" />
-              Resume
+            <Button variant="outline" size="lg" asChild className="rounded-full px-8 gap-2 glass border-white/10 hover:border-primary transition-all">
+              <a href="/Preetham_HS_Resume.pdf" download>
+                <Download className="w-4 h-4" />
+                Download Resume
+              </a>
             </Button>
           </motion.div>
 
@@ -96,28 +106,44 @@ export const Hero = () => {
             className="flex items-center gap-6"
           >
             <SocialLink href="https://github.com/preetham-hs-2005" icon={<Github />} />
-            <SocialLink href="https://linkedin.com/in/preetham-hs-2005" icon={<Linkedin />} />
+            <SocialLink href="https://www.linkedin.com/in/preetham-h-s-831a30299" icon={<Linkedin />} />
           </motion.div>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 gap-4">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.5 + i * 0.1 }}
-              className="glass-card p-6 rounded-3xl flex flex-col gap-2 group"
-            >
-              <span className="text-3xl md:text-4xl font-display font-bold text-primary group-hover:scale-110 transition-transform origin-left">
-                {stat.value}
-              </span>
-              <span className="text-xs text-muted-foreground uppercase tracking-widest font-bold">
-                {stat.label}
-              </span>
-            </motion.div>
-          ))}
+        <div className="space-y-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.45 }}
+            className="mx-auto w-full max-w-[264px] md:max-w-[304px] glass-card rounded-full p-3 md:p-4 overflow-hidden border border-white/10"
+          >
+            <div className="relative aspect-square rounded-full overflow-hidden bg-white/5 ring-1 ring-white/5">
+              <img
+                src="/1780943736768.png"
+                alt="Preetham H S portrait"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+          </motion.div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {stats.map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.55 + i * 0.1 }}
+                className="glass-card p-6 rounded-3xl flex flex-col gap-2 group"
+              >
+                <span className="text-2xl md:text-3xl font-display font-bold text-primary group-hover:scale-105 transition-transform origin-left">
+                  {stat.value}
+                </span>
+                <span className="text-xs text-muted-foreground uppercase tracking-widest font-bold">
+                  {stat.label}
+                </span>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -141,7 +167,7 @@ const SocialLink = ({ href, icon }: { href: string; icon: React.ReactNode }) => 
     rel="noopener noreferrer"
     className="text-muted-foreground hover:text-primary transition-colors p-2 glass rounded-lg border border-white/5 hover:border-primary/20"
   >
-    {React.cloneElement(icon as React.ReactElement, { size: 20 })}
+    {React.cloneElement(icon as React.ReactElement<{ size?: number }>, { size: 20 })}
   </a>
 );
 

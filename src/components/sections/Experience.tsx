@@ -4,20 +4,28 @@ import { Briefcase, GraduationCap, MapPin, Calendar } from 'lucide-react';
 
 const experiences = [
   {
-    role: 'AIML Engineering Student',
-    company: 'VTU Affiliated Engineering College',
-    period: '2023 - Present',
-    location: 'Karnataka, India',
-    description: 'Focusing on Computer Vision, NLP, and advanced Machine Learning architectures. Building real-world AI applications.',
-    highlights: ['Specialization in AI/ML', 'Core Backend Development', 'Open Source Contributor']
+    role: 'Software Engineer Intern - NLP / Machine Learning',
+    company: 'Flying Stock Technologies',
+    period: 'Mar 2026 - Apr 2026',
+    location: 'Bengaluru, India',
+    description: 'Fine-tuned transformer-based models for text summarization and sentiment analysis, built end-to-end NLP pipelines, and benchmarked production-style model workflows.',
+    highlights: ['Transformer Models', 'NLP Pipelines', '85% Accuracy', 'Model Evaluation']
   },
   {
-    role: 'Backend Developer Intern',
-    company: 'Innovation Lab',
-    period: 'Summer 2025',
+    role: 'AI and MERN Stack Intern - Agentic AI',
+    company: 'Capabl Learning',
+    period: 'June 2025',
     location: 'Remote',
-    description: 'Worked on scalable cloud architectures and API development for enterprise legal platforms.',
-    highlights: ['API Optimization', 'Database Architecture', 'Cloud Integration']
+    description: 'Applied agentic AI concepts to AI-driven application workflows while designing REST APIs and integrating MySQL and MongoDB backends with modern web frontends.',
+    highlights: ['Agentic AI', 'MERN Stack', 'REST APIs', 'Database Integration']
+  },
+  {
+    role: 'B.E. Artificial Intelligence and Machine Learning',
+    company: 'BNM Institute of Technology',
+    period: '2023 - 2027',
+    location: 'Bengaluru, India',
+    description: 'Currently in 6th semester with a 9.0 CGPA, focused on AI/ML, NLP, LLM integration, computer vision, and full-stack application development.',
+    highlights: ['CGPA 9.0', 'AI/ML', 'Computer Vision', 'Full Stack']
   }
 ];
 

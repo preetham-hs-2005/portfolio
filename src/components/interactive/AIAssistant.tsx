@@ -12,10 +12,10 @@ const PRESET_QUESTIONS = [
 ];
 
 const RESPONSES: Record<string, string> = {
-  'tell me about eye tracking project': 'The Eye Tracking system is Preetham\'s flagship AI project. It uses Computer Vision and ML to detect eyes, track faces, and estimate gaze in real-time with 98% accuracy. Tech: Python, OpenCV, NumPy.',
-  'show skills': 'Preetham specializes in AI/ML (ML, OpenCV, NLP), Backend (Node.js, Express, Firebase), and Languages (Python, Java, JavaScript, C++). He also uses tools like Git, Postman, and Vercel.',
-  'download resume': 'You can download Preetham\'s resume using the "Resume" button in the Hero section or by contacting him directly at preetham.hs@email.com.',
-  'about preetham': 'Preetham H S is an AIML Engineering student and Backend Developer. He\'s passionate about building intelligent systems and is currently working on F1 prediction models and advanced RAG systems.',
+  'tell me about eye tracking project': 'The Real-Time Gaze Estimation System is Preetham\'s flagship computer vision project. It uses Python, OpenCV, MediaPipe, and ML to estimate gaze in real time for accessibility, driver monitoring, and attention analytics.',
+  'show skills': 'Preetham works with Python, Java, React, Node.js, Express, MongoDB, MySQL, NLP, transformer models, RAG, local LLMs, OpenCV, Streamlit, Git, and Postman.',
+  'download resume': 'Use the "Download Resume" button in the hero or contact section. You can also reach Preetham directly at preetham.achar30@gmail.com.',
+  'about preetham': 'Preetham H S is an AIML Engineering student and Full Stack / AI Engineer. He\'s passionate about building intelligent systems, real-time eye tracking, F1 predictions, generative AI, and healthcare innovations.',
   'default': 'I\'m Preetham\'s AI Assistant. You can ask me about his projects, skills, or contact info! Try clicking one of the suggested questions.'
 };
 
