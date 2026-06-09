@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, ChevronUp } from 'lucide-react';
+import { Linkedin, Mail, ChevronUp } from 'lucide-react';
 import { Button } from '@blinkdotnew/ui';
 
 export const Footer = () => {
@@ -30,7 +30,6 @@ export const Footer = () => {
 
         <div className="flex flex-col items-center gap-6">
           <div className="flex items-center gap-4">
-            <SocialIcon icon={<Github className="w-5 h-5" />} href="https://github.com/preetham-hs-2005" label="GitHub" />
             <SocialIcon icon={<Linkedin className="w-5 h-5" />} href="https://www.linkedin.com/in/preetham-h-s-831a30299" label="LinkedIn" />
             <SocialIcon icon={<Mail className="w-5 h-5" />} href="mailto:preetham.achar30@gmail.com" label="Email" />
           </div>

@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { NeuralNetwork } from '@/components/canvas/NeuralNetwork';
 import { Button } from '@blinkdotnew/ui';
-import { ChevronDown, ArrowRight, Download, Github, Linkedin } from 'lucide-react';
+import { ChevronDown, ArrowRight, Download, Linkedin } from 'lucide-react';
 
 const stats = [
   { label: 'Projects Built', value: '6' },
@@ -105,7 +105,6 @@ export const Hero = () => {
             transition={{ duration: 1, delay: 0.8 }}
             className="flex items-center gap-6"
           >
-            <SocialLink href="https://github.com/preetham-hs-2005" icon={<Github />} />
             <SocialLink href="https://www.linkedin.com/in/preetham-h-s-831a30299" icon={<Linkedin />} />
           </motion.div>
         </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Download, Github, Linkedin, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Download, Linkedin, Mail, MapPin, MessageCircle, Phone, ExternalLink } from 'lucide-react';
 import { Button } from '@blinkdotnew/ui';
 
 export const Contact = () => {
@@ -43,11 +43,12 @@ export const Contact = () => {
                 href="https://www.linkedin.com/in/preetham-h-s-831a30299" 
               />
               <ContactInfoItem 
-                icon={<Github />} 
-                label="GitHub" 
-                value="preetham-hs-2005" 
-                href="https://github.com/preetham-hs-2005" 
+                icon={<Phone />} 
+                label="Phone" 
+                value="+91 6363374429" 
+                href="tel:+916363374429"
               />
+              {/* GitHub contact removed per user request */}
               <ContactInfoItem 
                 icon={<MapPin />} 
                 label="Location" 
@@ -88,7 +89,7 @@ export const Contact = () => {
               <div className="grid gap-4">
                 <QuickLink href="mailto:preetham.achar30@gmail.com" icon={<Mail />} label="Email" value="preetham.achar30@gmail.com" />
                 <QuickLink href="https://www.linkedin.com/in/preetham-h-s-831a30299" icon={<Linkedin />} label="LinkedIn" value="preetham-h-s-831a30299" />
-                <QuickLink href="https://github.com/preetham-hs-2005" icon={<Github />} label="GitHub" value="preetham-hs-2005" />
+                <QuickLink href="https://preetham30.vercel.app" icon={<ExternalLink />} label="Website" value="preetham30.vercel.app" />
               </div>
 
               <Button asChild className="w-full rounded-2xl py-6 gap-2 font-bold">

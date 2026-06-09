@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { projects } from '@/lib/data';
-import { ExternalLink, Github, ArrowUpRight, Cpu } from 'lucide-react';
+import { Cpu, Github } from 'lucide-react';
 import { Button } from '@blinkdotnew/ui';
 import { cn } from '@/lib/utils';
 
@@ -35,6 +35,8 @@ export const Projects = () => {
             A collection of engineering projects across full stack platforms, real-time systems, generative AI, computer vision, and healthcare innovation.
           </motion.p>
         </div>
+        
+        {/* Top banner removed - status is shown as badges on the Thermal project */}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((project, i) => (
@@ -87,6 +89,15 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
           <h3 className="text-2xl md:text-3xl font-display font-bold group-hover:text-primary transition-colors">
             {project.title}
           </h3>
+          {project.badges && (
+            <div className="flex gap-2 mt-2">
+              {project.badges.map((b: string) => (
+                <span key={b} className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-primary/10 text-primary border border-primary/20">
+                  {b}
+                </span>
+              ))}
+            </div>
+          )}
           <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
             {project.description}
           </p>
@@ -110,18 +121,16 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
         </ul>
 
         <div className="flex items-center gap-4 mt-auto pt-6 border-t border-white/5">
-          <Button variant="ghost" size="sm" asChild className="gap-2 text-xs hover:bg-white/5">
-            <a href={project.github} target="_blank" rel="noreferrer">
-              <Github className="w-4 h-4" />
-              View Source
-            </a>
-          </Button>
-          <Button variant="ghost" size="sm" asChild className="gap-2 text-xs hover:bg-white/5 text-primary">
-            <a href={project.github} target="_blank" rel="noreferrer">
-              Explore Details
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </Button>
+          {project.github ? (
+            <Button variant="ghost" size="sm" asChild className="gap-2 text-xs hover:bg-white/5">
+              <a href={project.github} target="_blank" rel="noreferrer">
+                <Github className="w-4 h-4" />
+                View Source
+              </a>
+            </Button>
+          ) : (
+            <div className="text-xs text-muted-foreground/60">No public source available</div>
+          )}
         </div>
       </div>
 
