@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { projects } from '@/lib/data';
-import { Cpu, Github } from 'lucide-react';
+import { Cpu, Github, ExternalLink } from 'lucide-react';
 import { Button } from '@blinkdotnew/ui';
 import { cn } from '@/lib/utils';
 
@@ -120,7 +120,16 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
           ))}
         </ul>
 
-        <div className="flex items-center gap-4 mt-auto pt-6 border-t border-white/5">
+        <div className="flex items-center gap-3 mt-auto pt-6 border-t border-white/5">
+          {project.url && (
+            <Button variant="ghost" size="sm" asChild className="gap-2 text-xs hover:bg-white/5">
+              <a href={project.url} target="_blank" rel="noreferrer">
+                <ExternalLink className="w-4 h-4" />
+                Visit
+              </a>
+            </Button>
+          )}
+
           {project.github ? (
             <Button variant="ghost" size="sm" asChild className="gap-2 text-xs hover:bg-white/5">
               <a href={project.github} target="_blank" rel="noreferrer">
@@ -129,7 +138,7 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
               </a>
             </Button>
           ) : (
-            <div className="text-xs text-muted-foreground/60">No public source available</div>
+            !project.url && <div className="text-xs text-muted-foreground/60">No public source available</div>
           )}
         </div>
       </div>

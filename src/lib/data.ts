@@ -89,6 +89,8 @@ export const projects = [
       'Analytics dashboard'
     ],
     isFlagship: false,
+    url: 'https://f1predict.dev',
+    badges: ['Maintained regularly'],
     impact: 'Predictive race insights',
     github: 'https://github.com/preetham-hs-2005/f1-predict.git'
   },
