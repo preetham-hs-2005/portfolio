@@ -32,7 +32,7 @@ export const Projects = () => {
             whileInView={{ opacity: 1 }}
             className="text-muted-foreground max-w-sm text-sm"
           >
-            A collection of engineering projects across full stack platforms, real-time systems, generative AI, computer vision, and healthcare innovation.
+            A collection of engineering projects across AI systems, real-time systems, generative AI, computer vision, and healthcare innovation.
           </motion.p>
         </div>
         
@@ -53,6 +53,7 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
 
   return (
     <motion.div
+      id={project.id}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}

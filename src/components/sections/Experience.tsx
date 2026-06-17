@@ -8,24 +8,24 @@ const experiences = [
     company: 'Flying Stock Technologies',
     period: 'Mar 2026 - Apr 2026',
     location: 'Bengaluru, India',
-    description: 'Fine-tuned transformer-based models for text summarization and sentiment analysis, built end-to-end NLP pipelines, and benchmarked production-style model workflows.',
-    highlights: ['Transformer Models', 'NLP Pipelines', '85% Accuracy', 'Model Evaluation']
+    description: 'Fine-tuned transformer-based models (BERT-style) for text summarization and sentiment analysis; achieved ~85% accuracy via hyperparameter tuning, data cleaning, tokenization, and feature engineering. Built end-to-end NLP pipelines and implemented attention mechanisms.',
+    highlights: ['Transformer Models', 'NLP Pipelines', 'BERT & Deep Learning', 'Model Evaluation']
   },
   {
-    role: 'AI and MERN Stack Intern - Agentic AI',
+    role: 'AI Engineering Intern - Agentic AI',
     company: 'Capabl Learning',
-    period: 'June 2025',
-    location: 'Remote',
-    description: 'Applied agentic AI concepts to AI-driven application workflows while designing REST APIs and integrating MySQL and MongoDB backends with modern web frontends.',
-    highlights: ['Agentic AI', 'MERN Stack', 'REST APIs', 'Database Integration']
+    period: 'June 2025 - July 2025',
+    location: 'Bengaluru, India',
+    description: 'Applied Agentic AI concepts to build AI-driven application workflows; designed and consumed REST APIs with MySQL and MongoDB backends in scalable system design contexts.',
+    highlights: ['Agentic AI', 'REST APIs', 'System Design', 'MySQL & MongoDB']
   },
   {
     role: 'B.E. Artificial Intelligence and Machine Learning',
     company: 'BNM Institute of Technology',
     period: '2023 - 2027',
     location: 'Bengaluru, India',
-    description: 'Currently in 6th semester with a 9.0 CGPA, focused on AI/ML, NLP, LLM integration, computer vision, and full-stack application development.',
-    highlights: ['CGPA 9.0', 'AI/ML', 'Computer Vision', 'Full Stack']
+    description: 'Currently in 7th Semester with a 9.0 CGPA, focused on AI/ML, NLP, LLM integration, computer vision, and scalable intelligent systems.',
+    highlights: ['CGPA 9.0', 'AI/ML', 'Computer Vision', '7th Semester']
   }
 ];
 

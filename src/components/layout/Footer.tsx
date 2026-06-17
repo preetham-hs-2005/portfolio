@@ -34,7 +34,7 @@ export const Footer = () => {
             <SocialIcon icon={<Mail className="w-5 h-5" />} href="mailto:preetham.achar30@gmail.com" label="Email" />
           </div>
           <div className="text-[10px] font-mono text-muted-foreground/50 tracking-widest uppercase">
-            Built by Preetham | AI | Full Stack | Innovation
+            Built by Preetham | AI Engineering | Systems | Innovation
           </div>
         </div>
 

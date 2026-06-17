@@ -1,32 +1,32 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Trophy, Star, Target, Code, TrendingUp } from 'lucide-react';
+import { Trophy, Star, Target, Code } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const achievements = [
   {
-    title: '94% in 12th Grade',
-    category: 'Academic',
-    icon: TrendingUp,
-    description: 'Outstanding performance in pre-university education with focus on STEM subjects.'
+    title: 'GENX Gen AI Hackathon',
+    category: 'Runner-up',
+    icon: Trophy,
+    description: 'Secured 2nd place at the GENX Generative AI Hackathon for building innovative agentic AI workflows.'
   },
   {
-    title: '91% in 10th Grade',
-    category: 'Academic',
+    title: 'Smart India Hackathon',
+    category: 'Participant',
     icon: Target,
-    description: 'Strong foundation in secondary education with consistent top-tier results.'
+    description: 'Selected for and competed in the prestigious national Smart India Hackathon (SIH).'
   },
   {
-    title: '15+ Projects Built',
-    category: 'Technical',
+    title: 'BITS Pilani Hackathon',
+    category: 'Participant',
     icon: Code,
-    description: 'Developed and deployed a wide range of applications from AI models to full-stack platforms.'
+    description: 'Developed AI projects and collaborated with developers in the BITS Pilani Hackathon.'
   },
   {
-    title: 'Active Open Source Learner',
-    category: 'Community',
+    title: 'SAP Hackfest & IBM GenAI',
+    category: 'Honors',
     icon: Star,
-    description: 'Consistently contributing to and learning from the global developer ecosystem.'
+    description: 'Participated in SAP Hackfest and earned IBM Generative AI for Software Development certification.'
   }
 ];
 

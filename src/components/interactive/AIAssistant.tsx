@@ -15,7 +15,7 @@ const RESPONSES: Record<string, string> = {
   'tell me about eye tracking project': 'The Real-Time Gaze Estimation System is Preetham\'s flagship computer vision project. It uses Python, OpenCV, MediaPipe, and ML to estimate gaze in real time for accessibility, driver monitoring, and attention analytics.',
   'show skills': 'Preetham works with Python, Java, React, Node.js, Express, MongoDB, MySQL, NLP, transformer models, RAG, local LLMs, OpenCV, Streamlit, Git, and Postman.',
   'download resume': 'Use the "Download Resume" button in the hero or contact section. You can also reach Preetham directly at preetham.achar30@gmail.com.',
-  'about preetham': 'Preetham H S is an AIML Engineering student and Full Stack / AI Engineer. He\'s passionate about building intelligent systems, real-time eye tracking, F1 predictions, generative AI, and healthcare innovations.',
+  'about preetham': 'Preetham H S is an AIML Engineering student and AI/ML Engineer. He\'s passionate about building intelligent systems, real-time eye tracking, F1 predictions, generative AI, and healthcare innovations.',
   'default': 'I\'m Preetham\'s AI Assistant. You can ask me about his projects, skills, or contact info! Try clicking one of the suggested questions.'
 };
 

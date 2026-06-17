@@ -4,16 +4,11 @@ import { Terminal as TerminalIcon, X, Maximize2, Minimize2, ChevronRight } from 
 import { cn } from '@/lib/utils';
 
 const COMMANDS = {
-  help: 'Available commands: about, skills, projects, github, contact, clear, exit',
-  about: 'Preetham H S: AI/ML engineering student focused on full stack engineering, real-time systems, generative AI, computer vision, and healthcare innovation.',
-  skills: 'Tech Radar: Python, Java, React, Node.js, Express, MongoDB, MySQL, NLP, RAG, LLMs, OpenCV, Streamlit.',
+  help: 'Available commands: about, skills, projects, contact, clear, exit',
+  about: 'Preetham H S: AI/ML engineering student focused on deep learning, real-time AI systems, generative AI, computer vision, and healthcare innovation.',
+  skills: 'Tech Radar: Python, Java, React, Node.js, Express, MongoDB, MySQL, NLP, RAG, LLMs, OpenCV, Streamlit, AWS, Firebase.',
   projects: 'Featured: Real-Time Gaze Estimation, F1 Prediction League, AI Village Health Companion, AI Document Intelligence, Mental Wellness Platform, Minecraft Mods.',
   contact: 'Email: preetham.achar30@gmail.com | LinkedIn: https://www.linkedin.com/in/preetham-h-s-831a30299',
-    help: 'Available commands: about, skills, projects, contact, clear, exit',
-    about: 'Preetham H S: AI/ML engineering student focused on full stack engineering, real-time systems, generative AI, computer vision, and healthcare innovation.',
-    skills: 'Tech Radar: Python, Java, React, Node.js, Express, MongoDB, MySQL, NLP, RAG, LLMs, OpenCV, Streamlit.',
-    projects: 'Featured: Real-Time Gaze Estimation, F1 Prediction League, AI Village Health Companion, AI Document Intelligence, Mental Wellness Platform, Minecraft Mods.',
-    contact: 'Email: preetham.achar30@gmail.com | LinkedIn: https://www.linkedin.com/in/preetham-h-s-831a30299',
 };
 
 export const Terminal = () => {

@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { NeuralNetwork } from '@/components/canvas/NeuralNetwork';
 import { Button } from '@blinkdotnew/ui';
-import { ChevronDown, ArrowRight, Download, Linkedin } from 'lucide-react';
+import { ChevronDown, ArrowRight, Download, Linkedin, Github } from 'lucide-react';
 
 const stats = [
   { label: 'Projects Built', value: '6' },
@@ -12,7 +12,7 @@ const stats = [
 ];
 
 const story = [
-  'Full Stack Engineering',
+  'AI/ML Engineering',
   'Real-Time Systems',
   'Generative AI',
   'Computer Vision',
@@ -103,9 +103,10 @@ export const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.8 }}
-            className="flex items-center gap-6"
+            className="flex items-center gap-4"
           >
             <SocialLink href="https://www.linkedin.com/in/preetham-h-s-831a30299" icon={<Linkedin />} />
+            <SocialLink href="https://github.com/preetham-hs-2005" icon={<Github />} />
           </motion.div>
         </div>
 

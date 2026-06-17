@@ -77,7 +77,7 @@ export const projects = [
   {
     id: 'f1-prediction',
     title: 'F1 Prediction League Platform',
-    category: 'Full Stack Platform',
+    category: 'AI & Analytics Platform',
     description: 'Formula 1 race outcome prediction and league platform with analytics, leaderboard flows, and telemetry-inspired UI.',
     icon: Trophy,
     color: '#FF1E56',
@@ -98,7 +98,7 @@ export const projects = [
     id: 'mental-wellness',
     title: 'Mental Wellness Healthcare Platform',
     category: 'Healthcare SaaS',
-    description: 'Built a full-stack MERN mental wellness platform with therapist search, appointment scheduling, secure JWT authentication, scalable REST APIs, and role-based dashboards.',
+    description: 'Built a MERN mental wellness platform with therapist search, appointment scheduling, secure JWT authentication, scalable REST APIs, and role-based dashboards.',
     icon: HeartPulse,
     color: '#F472B6',
     tags: ['MongoDB', 'Express.js', 'React', 'Node.js', 'JWT'],
@@ -151,6 +151,7 @@ export const skills = {
   backend: ['Node.js', 'Express', 'REST APIs', 'Java'],
   programming: ['Python', 'Java', 'JavaScript', 'C'],
   database: ['MongoDB', 'MySQL'],
+  cloud: ['AWS', 'Firebase'],
   aiml: ['NLP', 'Transformer Models', 'RAG', 'LLM Integration', 'OpenCV'],
   tools: ['Git', 'Postman', 'Streamlit', 'VS Code']
 };

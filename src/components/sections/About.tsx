@@ -6,8 +6,8 @@ import { cn } from '@/lib/utils';
 const timeline = [
   {
     year: '01',
-    title: 'Full Stack Engineering',
-    description: 'Building MERN platforms, REST APIs, authentication, dashboards, and production-style user workflows.',
+    title: 'AI / ML Systems',
+    description: 'Building NLP models, transformer pipelines, agentic AI, and production-style deep learning systems.',
     icon: Layers,
     color: '#00D4FF'
   },
@@ -35,7 +35,7 @@ const timeline = [
   {
     year: '05',
     title: 'Healthcare Innovation',
-    description: 'Applying AI and full-stack engineering to rural health guidance and mental wellness platforms.',
+    description: 'Applying AI and software engineering to rural health guidance and mental wellness platforms.',
     icon: HeartPulse,
     color: '#2DD4BF'
   }
@@ -73,11 +73,11 @@ export const About = () => {
               className="space-y-6 text-muted-foreground text-lg leading-relaxed"
             >
               <p>
-                I am an AI/ML engineering student focused on full-stack systems, real-time AI, generative AI, computer vision, and healthcare technology.
+                I am an AI/ML engineering student focused on deep learning, real-time AI, generative AI, computer vision, and healthcare technology.
                 My work connects practical software engineering with intelligent systems that can help real users.
               </p>
               <p>
-                From multilingual voice healthcare companions to gaze estimation, RAG systems, F1 prediction workflows, and MERN healthcare dashboards,
+                From multilingual voice healthcare companions to gaze estimation, RAG systems, F1 prediction workflows, and MERN healthcare platforms,
                 I build projects that turn ideas into usable systems.
               </p>
             </motion.div>
@@ -90,7 +90,7 @@ export const About = () => {
               </div>
               <div className="p-6 glass-card rounded-2xl border-white/5 space-y-2">
                 <div className="text-primary font-bold text-sm uppercase tracking-widest">Focus</div>
-                <div className="text-white font-medium">Full Stack & AI</div>
+                <div className="text-white font-medium">AI & Systems</div>
                 <div className="text-xs text-muted-foreground">Scalable Architecture</div>
               </div>
             </div>

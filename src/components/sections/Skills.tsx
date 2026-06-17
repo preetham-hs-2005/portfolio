@@ -1,28 +1,46 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { skills } from '@/lib/data';
-import { Zap, Layout, Server, Cpu, Database, Settings } from 'lucide-react';
+import { 
+  Zap, Layout, Server, Cloud, Brain, Cpu, Database, Settings
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const categories = [
   { id: 'frontend', name: 'Frontend', icon: Layout, color: '#00D4FF' },
   { id: 'backend', name: 'Backend', icon: Server, color: '#FF1E56' },
+  { id: 'cloud', name: 'Cloud', icon: Cloud, color: '#FFB86C' },
   { id: 'aiml', name: 'AI / ML', icon: Brain, color: '#7B61FF' },
   { id: 'programming', name: 'Languages', icon: Cpu, color: '#FACC15' },
   { id: 'database', name: 'Databases', icon: Database, color: '#4ADE80' },
-  { id: 'tools', name: 'Developer Tools', icon: Settings, color: '#94A3B8' },
+  { id: 'tools', name: 'Dev Tools', icon: Settings, color: '#94A3B8' },
 ];
 
-import { Brain } from 'lucide-react';
-
 export const Skills = () => {
+  const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
+
   return (
-    <section id="skills" className="py-24 px-6 relative bg-black/20">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col items-center text-center mb-16 space-y-4">
+    <section id="skills" className="py-24 px-6 relative bg-black/20 overflow-hidden">
+      {/* Ambient background */}
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/[0.03] rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-accent/[0.03] rounded-full blur-[120px] pointer-events-none" />
+      
+      {/* Grid pattern */}
+      <div 
+        className="absolute inset-0 pointer-events-none opacity-[0.015]"
+        style={{
+          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+          backgroundSize: '60px 60px'
+        }}
+      />
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Header */}
+        <div className="flex flex-col items-center text-center mb-20 space-y-4">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
             className="flex items-center gap-2 text-primary font-bold tracking-widest uppercase text-xs"
           >
             <Zap className="w-4 h-4 fill-primary" />
@@ -31,57 +49,145 @@ export const Skills = () => {
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             className="text-4xl md:text-6xl font-display font-bold tracking-tighter"
           >
             TECHNICAL <span className="text-primary italic">RADAR</span>
           </motion.h2>
-          <p className="text-muted-foreground max-w-xl">
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="text-muted-foreground max-w-lg"
+          >
             A specialized toolkit focused on building high-performance backend architectures and state-of-the-art AI systems.
-          </p>
+          </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {categories.map((category, i) => (
-            <motion.div
-              key={category.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              className="glass-card p-8 rounded-3xl border-white/5 group hover:border-primary/20 transition-all"
-            >
-              <div className="flex items-center gap-4 mb-8">
+        {/* Skills Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {categories.map((category, catIdx) => {
+            const CatIcon = category.icon;
+            const catSkills = (skills as any)[category.id] || [];
+            const isHovered = hoveredCategory === category.id;
+
+            return (
+              <motion.div
+                key={category.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: catIdx * 0.08 }}
+                onMouseEnter={() => setHoveredCategory(category.id)}
+                onMouseLeave={() => setHoveredCategory(null)}
+                className={cn(
+                  "relative group rounded-[1.75rem] transition-all duration-500",
+                  category.id === 'aiml' && 'lg:col-span-2'
+                )}
+              >
+                {/* Gradient border glow on hover */}
                 <div 
-                  className="w-12 h-12 rounded-xl glass border border-white/10 flex items-center justify-center transition-transform group-hover:scale-110"
-                  style={{ color: category.color }}
-                >
-                  <category.icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-display font-bold uppercase tracking-wider">{category.name}</h3>
-              </div>
+                  className="absolute -inset-[1px] rounded-[1.75rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                  style={{
+                    background: `linear-gradient(135deg, ${category.color}30, transparent 40%, transparent 60%, ${category.color}20)`,
+                  }}
+                />
 
-              <div className="flex flex-wrap gap-3">
-                {(skills as any)[category.id].map((skill: string, index: number) => (
-                  <motion.div
-                    key={skill}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1 + index * 0.05 }}
-                    className="group/skill relative"
-                  >
-                    <div className="px-4 py-2 rounded-xl bg-white/5 border border-white/5 text-sm font-medium hover:bg-white/10 hover:border-white/20 transition-all cursor-default">
-                      {skill}
-                    </div>
-                    
-                    {/* Tooltip or experience hint */}
-                    <div className="absolute -top-10 left-1/2 -translate-x-1/2 px-2 py-1 rounded bg-primary text-primary-foreground text-[10px] font-bold opacity-0 group-hover/skill:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
-                      Proficient
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+                <div className="relative bg-white/[0.02] backdrop-blur-sm border border-white/[0.06] group-hover:border-transparent rounded-[1.75rem] p-7 transition-all duration-500 h-full flex flex-col">
+                  
+                  {/* Top glow line */}
+                  <div 
+                    className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                    style={{ background: `linear-gradient(90deg, transparent, ${category.color}, transparent)` }}
+                  />
+
+                  {/* Category header */}
+                  <div className="flex items-center gap-3.5 mb-7">
+                    <motion.div
+                      whileHover={{ rotate: 8, scale: 1.05 }}
+                      className="w-11 h-11 rounded-xl flex items-center justify-center border transition-all duration-300"
+                      style={{ 
+                        color: category.color,
+                        borderColor: isHovered ? `${category.color}40` : 'rgba(255,255,255,0.06)',
+                        backgroundColor: isHovered ? `${category.color}08` : 'rgba(255,255,255,0.02)',
+                        boxShadow: isHovered ? `0 0 20px ${category.color}12` : 'none'
+                      }}
+                    >
+                      <CatIcon className="w-5 h-5" />
+                    </motion.div>
+                    <h3 className="text-base font-display font-bold text-white tracking-wide uppercase">
+                      {category.name}
+                    </h3>
+                  </div>
+
+                  {/* Skill chips */}
+                  <div className={cn(
+                    "flex flex-wrap gap-2.5",
+                    category.id === 'aiml' && 'lg:gap-3'
+                  )}>
+                    {catSkills.map((skill: string, skillIdx: number) => (
+                      <motion.span
+                        key={skill}
+                        initial={{ opacity: 0, scale: 0.85, y: 8 }}
+                        whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ 
+                          duration: 0.35, 
+                          delay: catIdx * 0.06 + skillIdx * 0.04,
+                          ease: [0.16, 1, 0.3, 1]
+                        }}
+                        whileHover={{ 
+                          scale: 1.06,
+                          y: -2,
+                        }}
+                        className="relative px-4 py-2 rounded-xl text-sm font-medium cursor-default transition-all duration-300 border select-none"
+                        style={{
+                          color: 'rgba(255,255,255,0.85)',
+                          borderColor: 'rgba(255,255,255,0.06)',
+                          backgroundColor: 'rgba(255,255,255,0.03)',
+                        }}
+                        onMouseEnter={(e) => {
+                          const el = e.currentTarget;
+                          el.style.borderColor = `${category.color}50`;
+                          el.style.backgroundColor = `${category.color}10`;
+                          el.style.color = '#ffffff';
+                          el.style.boxShadow = `0 4px 20px -4px ${category.color}25, 0 0 0 1px ${category.color}15`;
+                        }}
+                        onMouseLeave={(e) => {
+                          const el = e.currentTarget;
+                          el.style.borderColor = 'rgba(255,255,255,0.06)';
+                          el.style.backgroundColor = 'rgba(255,255,255,0.03)';
+                          el.style.color = 'rgba(255,255,255,0.85)';
+                          el.style.boxShadow = 'none';
+                        }}
+                      >
+                        {skill}
+                      </motion.span>
+                    ))}
+                  </div>
+
+                  {/* Bottom glow */}
+                  <div className="absolute bottom-0 left-0 right-0 h-12 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-b-[1.75rem] overflow-hidden">
+                    <div 
+                      className="absolute inset-0" 
+                      style={{ background: `linear-gradient(to top, ${category.color}06, transparent)` }} 
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
+
+        {/* Bottom accent */}
+        <motion.div
+          initial={{ opacity: 0, scaleX: 0 }}
+          whileInView={{ opacity: 1, scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.5 }}
+          className="mt-16 h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent mx-auto max-w-xl"
+        />
       </div>
     </section>
   );
