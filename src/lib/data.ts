@@ -132,6 +132,7 @@ export const projects = [
       'Team & driver performance analysis'
     ],
     isFlagship: false,
+    url: 'https://f1predict.dev',
     impact: 'Predictive Race Analytics',
     github: 'https://github.com/preetham-hs-2005/f1-predict.git'
   },
