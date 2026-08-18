@@ -10,7 +10,6 @@ import Achievements from '@/components/sections/Achievements';
 import Contact from '@/components/sections/Contact';
 import Footer from '@/components/layout/Footer';
 import AIAssistant from '@/components/interactive/AIAssistant';
-import Terminal from '@/components/interactive/Terminal';
 
 const Home = () => {
   const { scrollYProgress } = useScroll();
@@ -43,7 +42,6 @@ const Home = () => {
 
       {/* Floating Tools */}
       <AIAssistant />
-      <Terminal />
     </div>
   );
 };

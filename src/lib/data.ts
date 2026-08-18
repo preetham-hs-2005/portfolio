@@ -1,78 +1,121 @@
-import { Bot, Eye, HeartPulse, Pickaxe, Stethoscope, Trophy, Mic, Thermometer } from 'lucide-react';
+import { Bot, Eye, HeartPulse, Pickaxe, Stethoscope, Trophy, Mic, Thermometer, Brain } from 'lucide-react';
 
 export const projects = [
   {
-    id: 'thermal-rgb',
-    title: 'Multimodal Thermal-RGB Physiological Abnormality Detection',
-    category: 'Computer Vision | Deep Learning | Healthcare AI | Research',
-    description: 'A cutting-edge multimodal AI system that integrates thermal imaging and RGB camera data for early physiological abnormality detection. Enables non-invasive identification of potential health abnormalities by fusing thermal patterns with visual cues.',
-    icon: Thermometer,
-    color: '#FFB86C',
-    tags: ['Python', 'PyTorch', 'OpenCV', 'Thermal Imaging', 'CNN'],
-    badges: ['Research Project', 'Publication in Progress', 'Ongoing Research'],
+    id: 'apie-engine',
+    title: 'APIE — Adaptive Personal Intelligence Engine',
+    category: 'Desktop Intelligence | Behavioral AI | Markov Models',
+    description: 'A privacy-first, local-first desktop intelligence system for Windows OS that observes user workflows (app switches, window titles, hotkeys, system telemetry), continuously builds a personalized behavioral model, and predicts next actions with 100% offline data sovereignty.',
+    icon: Brain,
+    color: '#A855F7',
+    tags: ['Python 3.10+', 'SQLite (WAL)', 'SQLAlchemy', 'FastAPI', 'Pydantic', 'Win32 API', 'Pytest'],
+    badges: ['Ongoing (Phase 2)', 'Flagship Project', '100% Local / Offline'],
     features: [
-      'Multimodal thermal-RGB data fusion',
-      'Early physiological abnormality detection',
-      'Deep learning classification',
-      'Real-time monitoring and edge deployment'
+      'Multi-threaded crash-resilient OS observers tracking foreground windows, hotkeys, mouse & telemetry',
+      'Real-time context enrichment extracting Chrome tabs/domains, Apple Music/Spotify, and IDE workspaces',
+      'Time-aware Markov chain model P(App_{t+1} | App_t, Hour) trained dynamically on SQLite event logs',
+      'Achieved 81.90% Top-3 accuracy and 55.36% Top-1 accuracy across 39,000+ real desktop events',
+      'Automated work session boundary detection & confidence-scored classification (coding, browsing, media)',
+      'Localhost-bound FastAPI service (http://127.0.0.1:8765) and CLI daily reporter/evaluator tools'
     ],
     isFlagship: true,
-    impact: 'Multimodal health screening',
-    github: ''
+    impact: '81.90% Top-3 Accuracy (39k+ Events)',
+    github: 'https://github.com/preetham-hs-2005'
+  },
+  {
+    id: 'village-health',
+    title: 'AI Village Health Companion',
+    category: 'Agentic Voice AI | Edge LLM',
+    description: 'Multilingual edge-deployed voice AI healthcare companion. Speech inputs route through a Scikit-learn symptom classifier before falling back to local LLaMA3 inference via Ollama for offline guidance.',
+    icon: Stethoscope,
+    color: '#2DD4BF',
+    tags: ['Python', 'Ollama', 'LLaMA3', 'Streamlit', 'gTTS', 'Scikit-learn'],
+    badges: ['Resume Project'],
+    features: [
+      'Voice input routing via Scikit-learn symptom classifier with local LLaMA3 fallback',
+      'Multilingual TTS output in English, Hindi, and Kannada via gTTS',
+      'User profiling and configurable follow-up decision flows',
+      'Packaged for edge deployment on low-resource hardware without cloud dependency'
+    ],
+    isFlagship: false,
+    impact: 'Offline Multilingual Edge AI',
+    github: 'https://github.com/VishwaMohan7/AI-village-health-companion.git'
+  },
+  {
+    id: 'rag-chatbot',
+    title: 'AI Document Intelligence',
+    category: 'Agentic RAG & Vector Retrieval',
+    description: 'Agent-based document intelligence platform using LangChain workflows for query analysis, multi-document comparison, citation generation, and web-augmented retrieval with FAISS vector embeddings.',
+    icon: Bot,
+    color: '#7B61FF',
+    tags: ['Python', 'LangChain', 'FAISS', 'OpenAI', 'Docker'],
+    badges: ['Resume Project'],
+    features: [
+      'Agent-based LangChain workflows for query analysis & multi-document comparison',
+      'Citation generation and web-augmented retrieval pipelines',
+      'FAISS hybrid vector retrieval grounding LLM responses in source documents',
+      'Containerized with Docker for portable and reliable model deployment'
+    ],
+    isFlagship: false,
+    impact: 'Measurably Reduced Hallucination Rate',
+    github: 'https://github.com/preetham-hs-2005/RAG-ChatBot.git'
   },
   {
     id: 'audio-denoiser',
-    title: 'AI Audio Denoiser & Speech Enhancement System',
-    category: 'Artificial Intelligence | Deep Learning | Audio Signal Processing',
-    description: 'An AI-powered speech enhancement platform that removes background noise from audio recordings using deep learning and DSP techniques. Users can upload audio, visualize spectrograms, compare waveforms, and download denoised audio.',
+    title: 'Audio Denoiser & Speech Enhancement',
+    category: 'Deep Learning | Audio DSP',
+    description: 'Designed and trained a 1D U-Net Spectrogram neural network (~7.8M parameters) with skip connections on 11,572 paired noisy/clean audio samples at 16kHz using composite MSE + L1 loss.',
     icon: Mic,
     color: '#60A5FA',
-    tags: ['Python', 'PyTorch/TensorFlow', 'Librosa', 'FastAPI', 'React'],
+    tags: ['Python', 'PyTorch', 'TensorFlow', 'Flask', 'NumPy', 'STFT'],
+    badges: ['Resume Project'],
     features: [
-      'AI-based speech enhancement',
-      'Background noise removal',
-      'Spectrogram visualization',
-      'Before vs After waveform comparison',
-      'Audio quality metrics and download'
+      '7.8M parameter 1D U-Net spectrogram architecture with skip connections',
+      'Trained on 11,572 paired samples with composite MSE + L1 loss & ReduceLROnPlateau',
+      'Lazy-loading PyTorch Dataset with log1p scaling & per-frequency normalization',
+      'Flask REST API serving denoised downloads with Griffin-Lim phase reconstruction'
     ],
     isFlagship: false,
-    impact: 'Cleaner, intelligible speech',
+    impact: '7.8M-Param Spectrogram U-Net',
     github: 'https://github.com/VishwaMohan7/audio-denoiser'
   },
   {
     id: 'eye-tracking',
     title: 'Real-Time Gaze Estimation System',
-    category: 'Computer Vision & AI',
-    description: 'Real-time gaze estimation system using computer vision and machine learning for attention analytics and accessibility workflows.',
+    category: 'Computer Vision | Real-Time ML',
+    description: 'Architected a 7-module real-time gaze-to-cursor pipeline with quadratic regression calibration, head-pose compensation via MediaPipe transform matrices, and adaptive per-user EAR blink detection.',
     icon: Eye,
     color: '#00D4FF',
-    tags: ['Python', 'OpenCV', 'MediaPipe', 'ML'],
+    tags: ['Python', 'OpenCV', 'MediaPipe', 'NumPy', 'Scikit-learn'],
+    badges: ['Resume Project'],
     features: [
-      'Eye movement prediction',
-      'Optimized preprocessing pipeline',
-      'Real-time webcam processing',
-      'Low-latency gaze analysis'
+      '7-module gaze-to-cursor pipeline achieving stable low-latency control',
+      '5-point and 9-point quadratic regression calibration routines',
+      'Head-pose compensation using MediaPipe transform matrices',
+      'Adaptive per-user EAR-baseline blink detection reducing false positives'
     ],
     isFlagship: false,
-    impact: 'Real-time gaze estimation',
+    impact: 'Low-Latency Gaze Control',
     github: 'https://github.com/preetham-hs-2005/Implementation-of-a-Real-Time-Gaze-Estimation-System.git'
   },
   {
-    id: 'village-health',
-    title: 'AI Village Health Companion',
-    category: 'Voice AI + LLM',
-    description: 'Developed a multilingual AI-powered healthcare companion for rural users featuring voice interaction, symptom understanding, local LLM inference through Ollama, and multilingual health guidance generation.',
-    icon: Stethoscope,
-    color: '#2DD4BF',
-    tags: ['Python', 'Streamlit', 'Ollama', 'LLaMA3', 'gTTS'],
+    id: 'thermal-rgb',
+    title: 'Multimodal Thermal-RGB Abnormality Detection',
+    category: 'Computer Vision | Healthcare AI | Research',
+    description: 'A cutting-edge multimodal AI system integrating thermal imaging and RGB camera data for non-invasive early physiological abnormality identification.',
+    icon: Thermometer,
+    color: '#FFB86C',
+    tags: ['Python', 'PyTorch', 'OpenCV', 'Thermal Imaging', 'CNN'],
+    badges: ['Research Project'],
     features: [
-      'Voice input and speech-to-text',
-      'Local LLM processing',
-      'Multilingual response generation',
-      'Offline-capable health guidance'
+      'Multimodal thermal-RGB data fusion',
+      'Early physiological abnormality detection',
+      'Deep learning CNN classification',
+      'Real-time monitoring and edge deployment'
     ],
-    impact: 'Rural health guidance',
-    github: 'https://github.com/VishwaMohan7/AI-village-health-companion.git'
+    isFlagship: false,
+    impact: 'Non-Invasive Multimodal AI',
+    github: ''
   },
   {
     id: 'f1-prediction',
@@ -82,76 +125,42 @@ export const projects = [
     icon: Trophy,
     color: '#FF1E56',
     tags: ['React', 'Node.js', 'Python', 'ML'],
+    badges: ['Maintained regularly'],
     features: [
-      'Race winner prediction',
-      'Prediction league workflows',
-      'Team & driver performance analysis',
-      'Analytics dashboard'
+      'Race winner prediction models',
+      'Prediction league workflows & leaderboard',
+      'Team & driver performance analysis'
     ],
     isFlagship: false,
-    url: 'https://f1predict.dev',
-    badges: ['Maintained regularly'],
-    impact: 'Predictive race insights',
+    impact: 'Predictive Race Analytics',
     github: 'https://github.com/preetham-hs-2005/f1-predict.git'
   },
   {
     id: 'mental-wellness',
     title: 'Mental Wellness Healthcare Platform',
     category: 'Healthcare SaaS',
-    description: 'Built a MERN mental wellness platform with therapist search, appointment scheduling, secure JWT authentication, scalable REST APIs, and role-based dashboards.',
+    description: 'MERN mental wellness platform with therapist search, appointment scheduling, secure JWT authentication, scalable REST APIs, and role-based dashboards.',
     icon: HeartPulse,
     color: '#F472B6',
     tags: ['MongoDB', 'Express.js', 'React', 'Node.js', 'JWT'],
     features: [
-      'Therapist discovery',
-      'Appointment booking',
+      'Therapist discovery & booking',
       'Patient and therapist dashboards',
-      'Admin dashboard and secure user management'
+      'Role-based admin access & secure JWT auth'
     ],
-    impact: 'Role-based wellness care',
+    isFlagship: false,
+    impact: 'Scalable Wellness Portal',
     github: 'https://github.com/preetham-hs-2005/Mental-Wellness-Healthcare.git'
-  },
-  {
-    id: 'rag-chatbot',
-    title: 'AI Document Intelligence',
-    category: 'RAG & Retrieval Systems',
-    description: 'RAG platform for intelligent document querying using semantic search, retrieved context, and LLM-grounded answers.',
-    icon: Bot,
-    color: '#7B61FF',
-    tags: ['Python', 'LangChain', 'FAISS', 'OpenAI'],
-    features: [
-      'PDF intelligent upload',
-      'Semantic vector search',
-      'Context-aware AI answers',
-      'Advanced retrieval layer'
-    ],
-    impact: 'Grounded document answers',
-    github: 'https://github.com/preetham-hs-2005/RAG-ChatBot.git'
-  },
-  {
-    id: 'minecraft-mods',
-    title: 'Minecraft Mods Collection',
-    category: 'Game Development',
-    description: 'Custom gameplay enhancements developed using Java for the Minecraft ecosystem.',
-    icon: Pickaxe,
-    color: '#4ADE80',
-    tags: ['Java', 'Forge', 'Modding'],
-    features: [
-      'Custom gameplay mechanics',
-      'Performance enhancements',
-      'Advanced mod architecture'
-    ],
-    impact: 'Java gameplay systems',
-    github: 'https://github.com/preetham-hs-2005/DeathShuffle-Mod.git'
   }
 ];
 
 export const skills = {
-  frontend: ['React', 'Tailwind', 'JavaScript', 'HTML', 'CSS'],
-  backend: ['Node.js', 'Express', 'REST APIs', 'Java'],
-  programming: ['Python', 'Java', 'JavaScript', 'C'],
-  database: ['MongoDB', 'MySQL'],
-  cloud: ['AWS', 'Firebase'],
-  aiml: ['NLP', 'Transformer Models', 'RAG', 'LLM Integration', 'OpenCV'],
-  tools: ['Git', 'Postman', 'Streamlit', 'VS Code']
+  agentic: ['Agentic Workflows', 'LangChain', 'RAG', 'Ollama', 'LLaMA3', 'Google ADK 2.0', 'Vertex AI', 'Multi-Agent Orchestration', 'Prompt Engineering'],
+  aiml: ['NLP', 'Transformer Fine-Tuning', '1D U-Net CNN', 'Scikit-learn', 'PyTorch', 'TensorFlow', 'FAISS', 'Markov Models', 'Classification & Regression'],
+  dataEngineering: ['Pandas', 'NumPy', 'SQL', 'Data Augmentation', 'ETL Pipelines', 'Feature Engineering', 'STFT', 'Tokenization'],
+  backend: ['Python', 'FastAPI', 'Node.js', 'Express.js', 'Flask', 'REST APIs', 'SQLAlchemy', 'JWT'],
+  database: ['SQLite (WAL mode)', 'MySQL', 'MongoDB', 'FAISS Vector DB'],
+  devops: ['Redis', 'Docker', 'Git', 'CI/CD', 'Model Deployment', 'Pytest', 'Win32 API', 'Postman', 'Streamlit', 'VS Code'],
+  cloud: ['Google Cloud', 'AWS', 'Firebase'],
+  programming: ['Python', 'Java', 'JavaScript', 'C', 'PHP', 'HTML', 'CSS']
 };

@@ -2,18 +2,19 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { skills } from '@/lib/data';
 import { 
-  Zap, Layout, Server, Cloud, Brain, Cpu, Database, Settings
+  Zap, Layout, Server, Cloud, Brain, Cpu, Database, Settings, Layers, Code2
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const categories = [
-  { id: 'frontend', name: 'Frontend', icon: Layout, color: '#00D4FF' },
-  { id: 'backend', name: 'Backend', icon: Server, color: '#FF1E56' },
-  { id: 'cloud', name: 'Cloud', icon: Cloud, color: '#FFB86C' },
-  { id: 'aiml', name: 'AI / ML', icon: Brain, color: '#7B61FF' },
-  { id: 'programming', name: 'Languages', icon: Cpu, color: '#FACC15' },
+  { id: 'agentic', name: 'Agentic AI & LLM', icon: Brain, color: '#A855F7' },
+  { id: 'aiml', name: 'AI / Deep Learning', icon: Zap, color: '#7B61FF' },
+  { id: 'dataEngineering', name: 'Data Engineering', icon: Layers, color: '#38BDF8' },
+  { id: 'backend', name: 'Backend & APIs', icon: Server, color: '#FF1E56' },
   { id: 'database', name: 'Databases', icon: Database, color: '#4ADE80' },
-  { id: 'tools', name: 'Dev Tools', icon: Settings, color: '#94A3B8' },
+  { id: 'devops', name: 'DevOps & Deployment', icon: Settings, color: '#FACC15' },
+  { id: 'cloud', name: 'Cloud & Infrastructure', icon: Cloud, color: '#FFB86C' },
+  { id: 'programming', name: 'Languages & Core', icon: Cpu, color: '#00D4FF' },
 ];
 
 export const Skills = () => {
@@ -83,7 +84,7 @@ export const Skills = () => {
                 onMouseLeave={() => setHoveredCategory(null)}
                 className={cn(
                   "relative group rounded-[1.75rem] transition-all duration-500",
-                  category.id === 'aiml' && 'lg:col-span-2'
+                  (category.id === 'agentic' || category.id === 'aiml') && 'lg:col-span-2'
                 )}
               >
                 {/* Gradient border glow on hover */}

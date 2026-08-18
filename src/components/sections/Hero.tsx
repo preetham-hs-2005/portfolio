@@ -5,18 +5,18 @@ import { Button } from '@blinkdotnew/ui';
 import { ChevronDown, ArrowRight, Download, Linkedin, Github } from 'lucide-react';
 
 const stats = [
-  { label: 'Projects Built', value: '6' },
-  { label: 'Technologies', value: '10+' },
-  { label: 'Internships', value: '2' },
+  { label: 'Projects Built', value: '7+' },
+  { label: 'Technologies', value: '15+' },
+  { label: 'Internships', value: '3' },
   { label: 'CGPA', value: '9.0' },
 ];
 
 const story = [
-  'AI/ML Engineering',
-  'Real-Time Systems',
-  'Generative AI',
+  'Agentic AI & LLMs',
+  'Deep Learning & NLP',
+  'Behavioral Prediction',
   'Computer Vision',
-  'Healthcare Innovation'
+  'Enterprise AI'
 ];
 
 export const Hero = () => {

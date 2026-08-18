@@ -5,18 +5,20 @@ import { cn } from '@/lib/utils';
 import { Button } from '@blinkdotnew/ui';
 
 const PRESET_QUESTIONS = [
-  'Tell me about Eye Tracking project',
-  'Show Skills',
+  'Tell me about APIE Engine',
+  'Tell me about Experience',
+  'Show Technical Radar',
   'Download Resume',
   'About Preetham'
 ];
 
 const RESPONSES: Record<string, string> = {
-  'tell me about eye tracking project': 'The Real-Time Gaze Estimation System is Preetham\'s flagship computer vision project. It uses Python, OpenCV, MediaPipe, and ML to estimate gaze in real time for accessibility, driver monitoring, and attention analytics.',
-  'show skills': 'Preetham works with Python, Java, React, Node.js, Express, MongoDB, MySQL, NLP, transformer models, RAG, local LLMs, OpenCV, Streamlit, Git, and Postman.',
-  'download resume': 'Use the "Download Resume" button in the hero or contact section. You can also reach Preetham directly at preetham.achar30@gmail.com.',
-  'about preetham': 'Preetham H S is an AIML Engineering student and AI/ML Engineer. He\'s passionate about building intelligent systems, real-time eye tracking, F1 predictions, generative AI, and healthcare innovations.',
-  'default': 'I\'m Preetham\'s AI Assistant. You can ask me about his projects, skills, or contact info! Try clicking one of the suggested questions.'
+  'tell me about apie engine': 'APIE (Adaptive Personal Intelligence Engine) is Preetham\'s ongoing privacy-first Windows desktop intelligence system. It records fine-grained activity and uses a time-aware Markov Chain model (81.90% Top-3 accuracy across 39k+ events) to predict user workflows 100% offline.',
+  'tell me about experience': 'Preetham has completed 3 internships: Forward Deployed Engineer Intern at Subhanu Technologies (Google ADK 2.0 & Vertex AI), Software Engineer Intern (NLP/ML) at Flying Stock Technologies, and AI/MERN Intern at Capabl Learning.',
+  'show technical radar': 'Preetham\'s stack includes Agentic AI (Google ADK 2.0, Vertex AI, LangChain, RAG), Deep Learning (PyTorch, TensorFlow, 1D U-Net CNN), Python, FastAPI, SQLite WAL, Node.js, Express, MySQL, MongoDB, OpenCV, and Pytest.',
+  'download resume': 'You can download Preetham\'s updated PDF resume using the "Download Resume" button in the Hero or Contact sections. Reach out at preetham.achar30@gmail.com.',
+  'about preetham': 'Preetham H S is an AI/ML Engineer specializing in NLP, Deep Learning, Agentic AI, and LLM Systems (9.0 CGPA at BNM Institute of Technology). He builds scalable, production-grade intelligent systems.',
+  'default': 'I\'m Preetham\'s AI Assistant. Ask me about APIE, his enterprise experience at Subhanu Technologies, projects, skills, or contact info!'
 };
 
 export const AIAssistant = () => {

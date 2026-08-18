@@ -73,12 +73,11 @@ export const About = () => {
               className="space-y-6 text-muted-foreground text-lg leading-relaxed"
             >
               <p>
-                I am an AI/ML engineering student focused on deep learning, real-time AI, generative AI, computer vision, and healthcare technology.
-                My work connects practical software engineering with intelligent systems that can help real users.
+                I am an AI/ML engineering student specializing in NLP, Deep Learning, Agentic AI, and LLM systems with a 9.0 CGPA.
+                My work connects practical software engineering with production-grade intelligent systems that run locally and on enterprise cloud infrastructures.
               </p>
               <p>
-                From multilingual voice healthcare companions to gaze estimation, RAG systems, F1 prediction workflows, and MERN healthcare platforms,
-                I build projects that turn ideas into usable systems.
+                From APIE (Adaptive Personal Intelligence Engine) and enterprise agentic reporting pipelines (Google ADK 2.0 & Vertex AI) to multilingual voice companions, audio denoisers, RAG document intelligence platforms, and gaze estimation systems, I build systems that solve real-world problems.
               </p>
             </motion.div>
 
