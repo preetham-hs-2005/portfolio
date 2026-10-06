@@ -1,83 +1,28 @@
-# Enhanced Vite React TypeScript Template
+# Preetham H S — portfolio
 
-This template includes built-in detection for missing CSS variables between your Tailwind config and CSS files.
+A single-page portfolio for Preetham H S, an AI/ML engineer. Built with React, TypeScript, Vite, and custom CSS. Project, experience, skills, and credential content lives in `src/lib/data.ts`; the current resume is at `public/Preetham_HS_Resume.pdf`.
 
-## Features
-
-- **CSS Variable Detection**: Automatically detects if CSS variables referenced in `tailwind.config.cjs` are defined in `src/index.css`
-- **Enhanced Linting**: Includes ESLint, Stylelint, and custom CSS variable validation
-- **Shadcn/ui**: Pre-configured with all Shadcn components
-- **Modern Stack**: Vite + React + TypeScript + Tailwind CSS
-
-## Available Scripts
+## Run locally
 
 ```bash
-# Run all linting (includes CSS variable check)
-npm run lint
-
-# Check only CSS variables
-npm run check:css-vars
-
-# Individual linting
-npm run lint:js    # ESLint
-npm run lint:css   # Stylelint
+npm install
+npm run dev
 ```
 
-## CSS Variable Detection
+Open `http://localhost:3000`. The theme starts from the operating system preference and saves a visitor's light/dark choice in local storage.
 
-The template includes a custom script that:
+## Check and build
 
-1. **Parses `tailwind.config.cjs`** to find all `var(--variable)` references
-2. **Parses `src/index.css`** to find all defined CSS variables (`--variable:`)
-3. **Cross-references** them to find missing definitions
-4. **Reports undefined variables** with clear error messages
-
-### Example Output
-
-When CSS variables are missing:
-```
-❌ Undefined CSS variables found in tailwind.config.cjs:
-   --sidebar-background
-   --sidebar-foreground
-   --sidebar-primary
-
-Add these variables to src/index.css
+```bash
+npm run lint:types
+npm run build
+npm run preview
 ```
 
-When all variables are defined:
-```
-✅ All CSS variables in tailwind.config.cjs are defined
-```
+The build output is in `dist/`. This project is a static Vite site; no API keys or backend service are required.
 
-## How It Works
+## Content updates
 
-The detection happens during the `npm run lint` command, which will:
-- Exit with error code 1 if undefined variables are found
-- Show exactly which variables need to be added to your CSS file
-- Integrate seamlessly with your development workflow
-
-This prevents runtime CSS issues where Tailwind classes reference undefined CSS variables.
-
-## Deploying On Vercel
-
-This project is a standard Vite app, so Vercel can deploy it with the default static settings.
-
-### Vercel Settings
-
-- **Framework Preset**: Vite
-- **Build Command**: `npm run build`
-- **Output Directory**: `dist`
-- **Install Command**: `npm install`
-- **Root Directory**: `./` (leave default if the repo root contains `package.json`)
-
-### What You Need To Update
-
-1. Push the latest code to GitHub.
-2. Make sure your resume file is in `public/Preetham_HS_Resume.pdf`.
-3. Keep the same filename if you want the download link to keep working after updates.
-4. If you change your image, replace `public/1780943736768.png` with the new file and keep the same name or update the hero image path.
-
-### Optional
-
-- If you use environment variables later, add them in the Vercel project settings under Environment Variables.
-- If you add client-side routes in the future, Vercel usually handles Vite SPAs automatically, but you can keep a fallback rewrite if needed.
+- Update the resume file without changing its filename to preserve download links.
+- Keep project claims and experience dates aligned with the resume. Additional site-only projects are included in the project data.
+- Add a source or demo link only when it points to that exact project and works publicly.
