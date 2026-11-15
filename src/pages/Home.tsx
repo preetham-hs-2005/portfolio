@@ -92,7 +92,7 @@ function Hero() {
         <div className="hero-lower">
           <div className="hero-identity">
             <div className="portrait-frame"><img src="/preetham-portrait-2026.png" alt="Portrait of Preetham H S" width="1099" height="1431" fetchPriority="high" /></div>
-            <div><span className="identity-label">HI, I'M PREETHAM H S</span><p>I build agentic systems, intelligent products, and machine learning tools that work beyond the demo.</p></div>
+            <div><span className="identity-label">HI, I'M PREETHAM H S</span><p>I build LLM agents, NLP pipelines, and computer vision models, from local Windows tools to cloud applications.</p></div>
           </div>
           <div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <ArrowUpRight size={18} /></a><a className="button button-outline" href="/Preetham_HS_Resume.pdf" download>Resume <Download size={17} /></a></div>
         </div>
@@ -168,7 +168,7 @@ function About() {
     <SectionHeading id="about-heading" index="03" eyebrow="About" title="Curious about the whole system." />
     <div className="about-grid" data-reveal>
       <div className="about-statement"><p>I like the point where research becomes something a person can actually use.</p><span className="accent-line" /></div>
-      <div className="about-detail"><p>My work spans LLM agents, machine learning, vision, backend engineering, and product interfaces. I care about the details that make a system reliable: clear workflows, useful evaluation, and thoughtful human control.</p><p>I'm studying Artificial Intelligence and Machine Learning at BNM Institute of Technology in Bengaluru. I graduate in 2027 and currently hold a 9.0/10 CGPA.</p><a className="text-link" href="mailto:preetham.achar30@gmail.com">Start a conversation <ArrowUpRight size={17} /></a></div>
+      <div className="about-detail"><p>My work spans LLM agents, machine learning, vision, backend engineering, and product interfaces. I care about the details that make a system reliable: clear workflows, useful evaluation, and thoughtful human control.</p><p>I'm in my seventh semester studying Artificial Intelligence and Machine Learning at BNM Institute of Technology in Bengaluru. I graduate in 2027 and currently hold a 9.0/10 CGPA.</p><a className="text-link" href="mailto:preetham.achar30@gmail.com">Start a conversation <ArrowUpRight size={17} /></a></div>
     </div>
     <div className="education-strip"><span>EDUCATION</span><strong>B.E. Artificial Intelligence & Machine Learning</strong><span>BNM Institute of Technology · 2023—2027</span></div>
   </div></section>;

@@ -7,10 +7,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'apie', title: 'Adaptive Personal Intelligence Engine', category: 'Desktop AI / Systems',
-    summary: 'A Windows AI assistant built around useful, dependable action rather than a chat window alone.',
-    contribution: 'Built text and voice interaction, searchable memory, workspace restoration, reminders, durable dependent tasks, exact-action approvals, and restart recovery. Added scoped document tools, Windows UI Automation, a browser extension, and calendar and email integrations.',
+    summary: 'A local Windows assistant designed to turn routines into multi-step tasks, such as gathering project notes for a meeting brief.',
+    contribution: 'Built a FastAPI service with Pydantic validation and SQLite storage for memories and action logs. Defined six tool capabilities and a Python approval policy for high-risk actions.',
     outcome: '221 automated regression tests, Windows CI, and an NSIS installer.',
-    stack: ['Python', 'FastAPI', 'SQLite', 'Tauri', 'TypeScript', 'Rust', 'Groq API'],
+    stack: ['Python', 'FastAPI', 'Pydantic', 'SQLite', 'Uvicorn'],
   },
   {
     id: 'village-health', title: 'AI Village Health Companion', category: 'Voice AI / Health',
@@ -61,19 +61,20 @@ export const projects: Project[] = [
     source: 'https://github.com/preetham-hs-2005/Mental-Wellness-Healthcare',
   },
   {
-    id: 'thermal-rgb', title: 'Thermal–RGB Abnormality Detection', category: 'Research / Computer Vision',
-    summary: 'An exploration of thermal and RGB image fusion for non-invasive physiological monitoring.',
-    contribution: 'Investigating multimodal data fusion and CNN-based detection for early abnormality signals.',
-    outcome: 'Ongoing research direction; no performance result is claimed.',
-    stack: ['Python', 'PyTorch', 'OpenCV', 'Thermal Imaging', 'CNN'],
+    id: 'thermal-rgb', title: 'RGB–Thermal Wound Segmentation', category: 'Research / Computer Vision',
+    summary: 'Given a wound photograph and a thermal image from the same capture, the model outlines the wound in the photograph.',
+    contribution: 'Trained on WoundsDB with separate frozen DINOv2 encoders, cross-attention, and a learned gate. The thermal image supplies visual context. Pixel-level alignment remains future work. Built a desktop viewer to compare predicted and annotated outlines.',
+    outcome: 'Across 26 scenes from seven held-out patients, mean patient Dice was 0.518 with RGB and thermal inputs and 0.536 with RGB alone.',
+    stack: ['Python', 'PyTorch', 'DINOv2', 'Cross-attention', 'Image Segmentation'],
+    source: 'https://github.com/preetham-hs-2005/RGB-Thermal-Physiology-Detection',
   },
 ];
 
 export const experience = [
   {
     role: 'Internal Deployed Engineer Intern', company: 'Subhanu Technologies', date: 'Jul 2026 — Present', place: 'Bengaluru',
-    description: 'Developed a five-agent HR onboarding workflow with Google ADK, synthetic employee fixtures, an ADK Web adapter, and regression checks. Built an agentic reporting platform with Google ADK 2.0 and Vertex AI, plus React views for a consolidated cloud and SaaS billing dashboard.',
-    tags: ['Google ADK', 'Vertex AI', 'React', 'Enterprise AI'],
+    description: 'Built a five-agent HR onboarding workflow with Google ADK and automated business reporting with Vertex AI. Integrated BigQuery, AWS Cost Explorer, OpenAI, and Zoom billing through read-only Python MCP tools, PostgreSQL, and a React spend dashboard. Added milestone invoicing, payment tracking, SHA-256 integrity checks, and budget alerts on Cloud Run.',
+    tags: ['Google ADK', 'Vertex AI', 'MCP', 'PostgreSQL', 'React', 'Cloud Run'],
   },
   {
     role: 'Software Engineer Intern — NLP / ML', company: 'Flying Stock Technologies', date: 'Mar 2025 — Apr 2025', place: 'Bengaluru',
@@ -91,9 +92,9 @@ export const skillGroups = [
   { title: 'Agentic AI & LLM', items: ['Google ADK', 'Vertex AI', 'Gemini', 'LangChain', 'RAG', 'Ollama', 'LLaMA3', 'Prompt Engineering', 'Multi-Agent Orchestration'] },
   { title: 'AI / ML', items: ['NLP', 'Transformer Models', 'Scikit-learn', 'PyTorch', 'TensorFlow', 'FAISS', 'Classification', 'Hyperparameter Optimization', 'OpenCV', 'MediaPipe'] },
   { title: 'Data Engineering', items: ['Pandas', 'NumPy', 'SQL', 'Data Augmentation', 'ETL Pipelines', 'Feature Engineering', 'STFT', 'Tokenization'] },
-  { title: 'Backend', items: ['Python', 'Node.js', 'Express.js', 'FastAPI', 'Flask', 'REST APIs', 'SQL', 'MySQL', 'MongoDB', 'SQLite', 'Redis', 'Firebase', 'Firestore', 'JWT'] },
+  { title: 'Backend', items: ['Python', 'Node.js', 'Express.js', 'FastAPI', 'Flask', 'REST APIs', 'MCP', 'React', 'TypeScript', 'PostgreSQL', 'SQL', 'MySQL', 'MongoDB', 'SQLite', 'Redis', 'Firebase', 'Firestore', 'JWT'] },
   { title: 'DevOps & Deployment', items: ['Docker', 'Git', 'CI/CD', 'GitHub Actions', 'Model Deployment', 'Unit Testing', 'Postman', 'Streamlit', 'VS Code'] },
-  { title: 'Cloud', items: ['Google Cloud (GCP)', 'Cloud Functions', 'Firebase', 'Data Connect', 'AWS'] },
+  { title: 'Cloud', items: ['Google Cloud (GCP)', 'Cloud Functions', 'Cloud Run', 'Cloud SQL', 'Firebase', 'Data Connect', 'AWS'] },
 ];
 
 export const certifications = [
