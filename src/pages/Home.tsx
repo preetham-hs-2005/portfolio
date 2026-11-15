@@ -94,7 +94,7 @@ function Hero() {
             <div className="portrait-frame"><img src="/preetham-portrait-2026.png" alt="Portrait of Preetham H S" width="1099" height="1431" fetchPriority="high" /></div>
             <div><span className="identity-label">HI, I'M PREETHAM H S</span><p>I build LLM agents, NLP pipelines, and computer vision models, from local Windows tools to cloud applications.</p></div>
           </div>
-          <div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <ArrowUpRight size={18} /></a><a className="button button-outline" href="/Preetham_HS_Resume.pdf" download>Resume <Download size={17} /></a></div>
+          <div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <ArrowUpRight size={18} /></a><a className="button button-outline" href="/Preetham_HS_Resume.pdf" download>Download latest résumé <Download size={17} /></a></div>
         </div>
         <div className="hero-baseline"><span>AI/ML ENGINEER · BUILDER · PROBLEM SOLVER</span><a href="#work">SCROLL TO EXPLORE <ArrowDown size={15} /></a></div>
       </div>
@@ -198,7 +198,7 @@ function Credentials() {
 function Contact() {
   return <section className="section contact-section" id="contact" aria-labelledby="contact-heading"><div className="container">
     <SectionHeading id="contact-heading" index="06" eyebrow="Get in touch" title="Let's make something matter." />
-    <div className="contact-grid" data-reveal><div><p>I'm open to AI/ML opportunities and conversations about useful, ambitious products. If my work resonates with you, I'd love to hear what you're building.</p><div className="contact-location"><MapPin size={16} /> Bengaluru, India</div></div><div className="contact-actions"><a className="contact-email" href="mailto:preetham.achar30@gmail.com">preetham.achar30@gmail.com <ArrowUpRight size={25} /></a><div className="contact-links"><a href="https://github.com/preetham-hs-2005" target="_blank" rel="noopener noreferrer"><Github size={18} /> GitHub</a><a href="https://www.linkedin.com/in/preetham-h-s-831a30299" target="_blank" rel="noopener noreferrer"><Linkedin size={18} /> LinkedIn</a><a href="/Preetham_HS_Resume.pdf" download><Download size={18} /> Resume</a></div></div></div>
+    <div className="contact-grid" data-reveal><div><p>I'm open to AI/ML opportunities and conversations about useful, ambitious products. If my work resonates with you, I'd love to hear what you're building.</p><div className="contact-location"><MapPin size={16} /> Bengaluru, India</div></div><div className="contact-actions"><a className="contact-email" href="mailto:preetham.achar30@gmail.com">preetham.achar30@gmail.com <ArrowUpRight size={25} /></a><div className="contact-links"><a href="https://github.com/preetham-hs-2005" target="_blank" rel="noopener noreferrer"><Github size={18} /> GitHub</a><a href="https://www.linkedin.com/in/preetham-h-s-831a30299" target="_blank" rel="noopener noreferrer"><Linkedin size={18} /> LinkedIn</a><a href="/Preetham_HS_Resume.pdf" download><Download size={18} /> Download latest résumé</a></div></div></div>
   </div></section>;
 }
 
