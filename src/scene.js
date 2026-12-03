@@ -1,211 +1,86 @@
-// The section frame follows the trefoil. Keeping it periodic avoids a seam in the ribbing.
-const TAU = Math.PI * 2;
-const unit = a => {
-  const l = Math.hypot(...a);
-  return a.map(v => v / l);
-};
-const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
-const difference = (a, b) => a.map((v,i) => v-b[i]);
-function path(t) {
-  const radius = 1.03 + 0.35*Math.cos(3*t);
-  return [radius*Math.cos(2*t), radius*Math.sin(2*t), 0.61*Math.sin(3*t)];
-}
-function surface(t, v) {
-  const center = path(t);
-  const tangent = unit(difference(path(t+.0005), path(t-.0005)));
-  const side = unit(cross(tangent,[0,0,1]));
-  const up = cross(side,tangent);
-  const twist = .63*Math.sin(3*t+.5) + .48;
-  const ridge = Math.pow(.5+.5*Math.cos(t*96), 1.6);
-  const size = .975+.045*ridge;
-  const width = .345*Math.cos(v)*size, height = .225*Math.sin(v)*size;
-  const x = width*Math.cos(twist)-height*Math.sin(twist);
-  const y = width*Math.sin(twist)+height*Math.cos(twist);
-  return center.map((p,i) => p + side[i]*x + up[i]*y);
-}
-function mesh() {
-  const around = 768, section = 36;
-  const vertex = [], index = [];
-  for (let i=0;i<=around;i++) for(let j=0;j<=section;j++) {
-    const t=TAU*i/around, v=TAU*j/section;
-    const p=surface(t,v);
-    const n=unit(cross(difference(surface(t,v+.001),surface(t,v-.001)), difference(surface(t+.0001,v),surface(t-.0001,v))));
-    vertex.push(...p,...n,i/around,j/section);
-    if(i<around && j<section) {
-      const k=i*(section+1)+j;
-      index.push(k,k+section+1,k+1,k+1,k+section+1,k+section+2);
-    }
-  }
-  return [new Float32Array(vertex),new Uint16Array(index)];
-}
-const vert = `
-attribute vec3 pos, normal;
-attribute vec2 uv;
-uniform vec2 aspect, turn;
-varying vec3 N, P;
-varying vec2 U;
-vec3 rotate(vec3 p){
-  float c=cos(turn.x),s=sin(turn.x);
-  p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);
-  c=cos(turn.y);s=sin(turn.y);
-  p=vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);
-  c=.938;s=-.346;
-  return vec3(c*p.x-s*p.y,s*p.x+c*p.y,p.z);
-}
-void main(){
-  P=rotate(pos);N=rotate(normal);U=uv;
-  float w=1.-.095*P.z;
-  gl_Position=vec4(P.xy*aspect,-.15*P.z,w);
-}`;
-const frag = `
-precision mediump float;
-varying vec3 N,P;
-varying vec2 U;
-void main(){
-  vec3 n=normalize(N);
-  vec3 eye=normalize(vec3(0.,0.,8.)-P);
-  if(dot(n,eye)<0.) n=-n;
-  vec3 r=reflect(-eye,n);
-  float h=dot(r,normalize(vec3(-.32,.91,.25)));
-  float sky=smoothstep(-.18,.25,h);
-  float panel=smoothstep(.56,.66,h)*(1.-smoothstep(.87,.95,h));
-  float strip=smoothstep(.905,.98,dot(r,normalize(vec3(.79,.24,.53))));
-  float floorLight=smoothstep(.6,.97,dot(r,normalize(vec3(-.3,-.91,.3))));
-  float view=clamp(dot(n,eye),0.,1.);
-  float glint=pow(1.-view,3.);
-  float rib=.5+.5*cos(U.x*603.1858);
-  vec3 metal=mix(vec3(.052,.062,.071),vec3(.61,.63,.63),sky);
-  metal+=panel*vec3(.34,.34,.32)+strip*.55+floorLight*vec3(.55,.51,.47);
-  metal+=.09*glint;
-  float painted=smoothstep(.36,.385,cos(U.x*6.283185-1.2)+.32*sin(U.y*6.283185+.4));
-  float key=clamp(dot(n,normalize(vec3(-.45,.72,.65))),0.,1.);
-  vec3 red=vec3(.46,.055,.013)+key*vec3(.52,.17,.035);
-  red+=panel*vec3(.23,.13,.065)+strip*.56+glint*.19;
-  vec3 color=mix(metal,red,painted);
-  float groove=smoothstep(.03,.55,rib);
-  color*=mix(.76,1.,groove)*(.88+.12*smoothstep(-.85,.8,P.z));
-  gl_FragColor=vec4(color,1.);
-}`;
-function programFor(gl) {
-  const program=gl.createProgram();
-  for(const [kind,source] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]) {
-    const shader=gl.createShader(kind);
-    gl.shaderSource(shader,source);gl.compileShader(shader);
-    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
-    gl.attachShader(program,shader);gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
-  return program;
-}
-function createRenderer(gl) {
-  const program=programFor(gl);
-  gl.useProgram(program);
-  const [vertices, indices]=mesh();
-  const buffers=[gl.createBuffer(),gl.createBuffer()];
-  gl.bindBuffer(gl.ARRAY_BUFFER,buffers[0]);
-  gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buffers[1]);
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
-  for(const [name,size,offset] of [['pos',3,0],['normal',3,12],['uv',2,24]]) {
-    const attribute=gl.getAttribLocation(program,name);
-    gl.enableVertexAttribArray(attribute);
-    gl.vertexAttribPointer(attribute,size,gl.FLOAT,false,32,offset);
-  }
-  const aspect=gl.getUniformLocation(program,'aspect'), turn=gl.getUniformLocation(program,'turn');
-  gl.enable(gl.DEPTH_TEST);
-  return {
-    draw(w,h,x,y) {
-      gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      const scale=Math.min(w,h)*.55;
-      gl.uniform2f(aspect,scale/w,scale/h);gl.uniform2f(turn,x,y);
-      gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
-    },
-    dispose(){buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteProgram(program);}
-  };
-}
-// Studio-rendered views share the WebGL geometry, lighting, camera and transparent backdrop.
-function turntable(canvas, requestDraw) {
-  const ctx=canvas.getContext('2d');
-  const images=new Map();
-  let alive=true, lastFrame=-1, lastW=0, lastH=0;
-  function getImage(path) {
-    if(!images.has(path)) {
-      const image=new Image();
-      image.onload=()=>{if(alive)requestDraw();};
-      image.src=path;images.set(path,image);
-    }
-    const image=images.get(path);
-    return image.complete && image.naturalWidth ? image : null;
-  }
-  const poster='/art/sculpture.webp';
-  getImage(poster);
-  const atlas=group=>getImage('/art/sculpture-turn-'+group+'.webp');
-  return {
-    draw(w,h,x,y) {
-      if(!ctx)return;
-      const angle=x+.28+(y-.32)*.75;
-      const frame=((Math.round(angle/TAU*60)%60)+60)%60;
-      const group=Math.floor(frame/10);
-      const sheet=frame===0?null:atlas(group);
-      const photo=sheet || getImage(poster);
-      if(!photo)return;
-      const drawn=sheet?frame:0;
-      if(lastFrame===drawn && lastW===w && lastH===h)return;
-      const span=Math.min(w,h),left=(w-span)/2,top=(h-span)/2;
-      ctx.clearRect(0,0,w,h);
-      ctx.imageSmoothingQuality='high';
-      if(sheet)ctx.drawImage(sheet,(frame%5)*512,Math.floor(frame%10/5)*512,512,512,left,top,span,span);
-      else ctx.drawImage(photo,left,top,span,span);
-      lastFrame=drawn;lastW=w;lastH=h;
-      atlas(group);
-      if(frame%10>=7)atlas((group+1)%6);
-      if(frame%10<=2)atlas((group+5)%6);
-    },
-    dispose(){alive=false;images.forEach(image=>{image.onload=null;});images.clear();}
-  };
-}
+// A relief portrait sampled from the portfolio photograph. Each particle keeps
+// its image coordinate so the original likeness survives the depth projection.
 export function mountScene(canvas) {
-  let surfaceCanvas=canvas;
-  let renderer;
-  try {
-    const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
-    if(gl) {renderer=createRenderer(gl);} else renderer=turntable(surfaceCanvas,schedule);
-  } catch {
-    surfaceCanvas=canvas.cloneNode(false);canvas.replaceWith(surfaceCanvas);renderer=turntable(surfaceCanvas,schedule);
+  const stage = canvas.closest('figure');
+  const photo = stage.querySelector('img');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  const controls = [...stage.querySelectorAll('[data-mode]')];
+  const pause = stage.querySelector('#motion');
+  if (!ctx) { stage.classList.add('photo-only'); return; }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduced.matches, visible = true, mode = 'scan';
+  let width = 1, height = 1, frame = 0, last = 0, elapsed = 0;
+  let pointerX = 0, pointerY = 0, yaw = 0, pitch = 0, dots = [];
+  const scale = 186;
+  function sample() {
+    if (!photo.naturalWidth) return;
+    const h = Math.round(scale * photo.naturalHeight / photo.naturalWidth);
+    const tmp = document.createElement('canvas');
+    tmp.width = scale; tmp.height = h;
+    const g = tmp.getContext('2d');
+    g.drawImage(photo,0,0,scale,h);
+    const pix = g.getImageData(0,0,scale,h).data;
+    // Flood from the outside edge so pale facial highlights stay in the mesh.
+    const bg = new Uint8Array(scale*h), queue = [];
+    function visit(i) {
+      if (bg[i]) return;
+      const k=i*4;
+      if (pix[k]<221 || pix[k+1]<218 || pix[k+2]<198 || pix[k+2]>pix[k+1]+1) return;
+      bg[i]=1;queue.push(i);
+    }
+    for(let x=0;x<scale;x++) visit(x);
+    for(let y=0;y<h;y++){visit(y*scale);visit(y*scale+scale-1);}
+    for(let q=0;q<queue.length;q++){const i=queue[q],x=i%scale;
+      if(x)visit(i-1); if(x<scale-1)visit(i+1);if(i>=scale)visit(i-scale);if(i+scale<bg.length)visit(i+scale);
+    }
+    const particles=[];
+    for(let y=1;y<h;y+=1)for(let x=1;x<scale;x+=1){
+      const i=y*scale+x;if(bg[i])continue;
+      const k=i*4,l=(pix[k]*.24+pix[k+1]*.6+pix[k+2]*.16)/255;
+      const u=x/scale-.5,v=y/h-.51;
+      const dome=Math.max(0,1-(u/.38)**2-((v+.11)/.43)**2);
+      const depth=.28*Math.sqrt(dome)+.08*l;
+      const intensity=Math.pow(l,.82);
+      const r=Math.round(23+192*intensity),g=Math.round(65+184*intensity),b=Math.round(67+162*intensity);
+      particles.push({u,v,depth,color:'rgb('+r+','+g+','+b+')',size:.53+.46*intensity});
+    }
+    dots=particles.sort((a,b)=>a.color.localeCompare(b.color));stage.classList.add('ready');schedule();
   }
-  const target=surfaceCanvas;
-  const media=matchMedia('(prefers-reduced-motion: reduce)');
-  let x=-.28,y=.32,spin=0,drag=null,frame=0,previous=0,visible=true,disposed=false;
-  function paint(now) {
+  function draw(now) {
     frame=0;
-    if(disposed||!visible||document.hidden)return;
-    const delta=previous?Math.min(now-previous,50):0;previous=now;
-    if(!media.matches && !drag) spin+=delta*.00014;
-    const w=Math.max(1,Math.round(target.clientWidth*Math.min(devicePixelRatio,1.7)));
-    const h=Math.max(1,Math.round(target.clientHeight*Math.min(devicePixelRatio,1.7)));
-    if(w!==target.width || h!==target.height){target.width=w;target.height=h;}
-    renderer.draw(w,h,x+.35*Math.sin(spin),y+.11*Math.sin(spin*.7));
-    if(!media.matches && !drag) schedule();
+    if(!visible||document.hidden||mode!=='scan'||!dots.length)return;
+    if(last&&!paused)elapsed+=Math.min(50,now-last)/1000;
+    last=now;
+    yaw+=((paused?0:pointerX*.27+Math.sin(elapsed*.51)*.075)-yaw)*.12;
+    pitch+=((paused?0:pointerY*.13)-pitch)*.12;
+    ctx.clearRect(0,0,width,height);
+    const h=height*.975,w=h*photo.naturalWidth/photo.naturalHeight;
+    const line=((elapsed*.15+.36)%1)-.5;
+    const step=w/scale;
+    const c=Math.cos(yaw),s=Math.sin(yaw);
+    const forming=paused?0:Math.pow(Math.max(0,1-elapsed/1.35),3);
+    for(const p of dots){
+      const wave=Math.exp(-Math.abs(p.v-line)*64);
+      const x=width*.5+w*(p.u*c+p.depth*s+forming*.22*Math.sin(p.v*31+p.u*11))+wave*Math.sin(p.v*255+elapsed)*1.6;
+      const y=height*.51+h*(p.v+forming*.12*Math.cos(p.u*21+p.v*9))+p.depth*pitch*h;
+      ctx.fillStyle=wave>.67?'#c6ffdf':p.color;
+      const size=Math.max(.75,step*p.size);
+      ctx.fillRect(x,y,size,size*.87);
+    }
+    if(!paused)schedule();
   }
-  function schedule(){if(!frame && !disposed) frame=requestAnimationFrame(paint);}
-  function down(e){if(!e.isPrimary || e.button!==0)return;drag=[e.clientX,e.clientY,x,y];target.setPointerCapture(e.pointerId);}
-  function move(e){if(!drag||!e.isPrimary)return;x=drag[2]+(e.clientX-drag[0])*.009;y=drag[3]+(e.clientY-drag[1])*.009;schedule();}
-  function up(){drag=null;schedule();}
-  function keys(e){
-    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;
-    e.preventDefault();
-    if(e.key==='Home'){x=-.28;y=.32;spin=0;}
-    else if(e.key==='ArrowLeft'||e.key==='ArrowRight')x+=e.key==='ArrowLeft'?-.18:.18;
-    else y+=e.key==='ArrowUp'?-.18:.18;
-    schedule();
-  }
-  if(!target.hasAttribute('tabindex'))target.tabIndex=0;
-  if(!target.hasAttribute('aria-label'))target.setAttribute('aria-label','Kinetic sculpture. Drag or use the arrow keys to rotate.');
-  target.style.touchAction='pan-y';target.style.cursor='grab';
-  const resize=new ResizeObserver(schedule);resize.observe(target);
-  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;previous=0;if(visible)schedule();});observer.observe(target);
-  const events=[[target,'pointerdown',down],[target,'pointermove',move],[target,'lostpointercapture',up],[target,'pointerup',up],[target,'pointercancel',up],[target,'keydown',keys],[document,'visibilitychange',schedule],[media,'change',schedule]];
-  events.forEach(([el,event,fn])=>el.addEventListener(event,fn));schedule();
-  return ()=>{disposed=true;cancelAnimationFrame(frame);resize.disconnect();observer.disconnect();events.forEach(([el,event,fn])=>el.removeEventListener(event,fn));renderer.dispose();};
+  function schedule(){if(!frame&&visible&&!document.hidden&&mode==='scan')frame=requestAnimationFrame(draw);}
+  function resize(){const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;
+    const dpr=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);schedule();}
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=0;schedule();}).observe(stage);
+  document.addEventListener('visibilitychange',()=>{last=0;schedule();});
+  stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width*2-1;pointerY=(e.clientY-r.top)/r.height*2-1;schedule();});
+  stage.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;});
+  function sync(){pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',paused?'Play animation':'Pause animation');pause.setAttribute('aria-pressed',String(paused));}
+  pause.onclick=()=>{paused=!paused;last=0;sync();schedule();};
+  reduced.addEventListener('change',e=>{paused=e.matches;sync();schedule();});
+  controls.forEach(button=>button.onclick=()=>{mode=button.dataset.mode;stage.classList.toggle('photographic',mode==='photo');controls.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));pause.hidden=mode==='photo';last=0;schedule();});
+  sync();resize();
+  if(photo.complete)sample();else photo.addEventListener('load',sample,{once:true});
 }

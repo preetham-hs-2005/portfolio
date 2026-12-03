@@ -24,3 +24,9 @@ showTab('Experience');
 const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
 function tick(){byId('clock').textContent=clock.format(new Date())+' IST'}tick();setInterval(tick,30000);
 mountScene(byId('form'));
+const reveals=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){target.classList.add('enter');reveals.unobserve(target);}}));
+document.querySelectorAll('.section-title,.card,.profile-head,footer h2').forEach(el=>{el.classList.add('reveal');reveals.observe(el);});
+document.querySelectorAll('.card').forEach(el=>{
+  el.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect();el.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*7)+'deg');el.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*9)+'deg');};
+  el.onpointerleave=()=>{el.style.removeProperty('--rx');el.style.removeProperty('--ry');};
+});
