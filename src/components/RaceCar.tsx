@@ -1,14 +1,14 @@
 import { useEffect, useRef } from 'react';
 import {
-  AmbientLight, BoxGeometry, BufferGeometry, CylinderGeometry, DirectionalLight,
-  Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, PerspectiveCamera,
-  Scene, SphereGeometry, WebGLRenderer,
+  AmbientLight, BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, CylinderGeometry, DirectionalLight,
+  Float32BufferAttribute, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry,
+  Scene, SphereGeometry, TubeGeometry, Vector3, WebGLRenderer,
 } from 'three';
 
 function createCar() {
   const vehicle = new Group();
   const carbon = new MeshStandardMaterial({ color: 0x242828, roughness: 0.44, metalness: 0.58 });
-  const paint = new MeshStandardMaterial({ color: 0xc7ef42, roughness: 0.29, metalness: 0.3 });
+  const paint = new MeshStandardMaterial({ color: 0xb9e933, roughness: 0.32, metalness: 0.45 });
   const rubber = new MeshStandardMaterial({ color: 0x151716, roughness: 0.88 });
   const alloy = new MeshStandardMaterial({ color: 0x6e7772, roughness: 0.36, metalness: 0.8 });
   const black = new MeshStandardMaterial({ color: 0x080b09, roughness: 0.62 });
@@ -49,7 +49,8 @@ function createCar() {
   place(body, paint, 0, 0, 0);
   box(1.74, .09, 3.08, 0, .19, -.03);
   box(2.38, .09, .58, 0, .23, -2.47);
-  box(2.09, .07, .39, 0, .38, -2.43, paint);
+  box(2.09, .06, .34, 0, .35, -2.54, paint).rotation.x = -.15;
+  box(1.98, .045, .24, 0, .42, -2.39).rotation.x = -.18;
   box(1.75, .15, .55, 0, 1.06, 1.99);
   box(1.83, .07, .26, 0, 1.17, 2.08, paint);
   box(.14, .64, .18, 0, .78, 1.95);
@@ -74,6 +75,11 @@ function createCar() {
       hub.rotation.z = Math.PI / 2;
       const arm = box(1.14, .057, .095, side * .56, .41, z);
       arm.rotation.z = side * .10;
+      for (let spoke = 0; spoke < 9; spoke++) {
+        const angle = spoke * Math.PI * 2 / 9;
+        const detail = box(.023, .117, .023, x + side * (width / 2 + .023), .42 + .18 * Math.cos(angle), z + .18 * Math.sin(angle));
+        detail.rotation.x = angle;
+      }
       const brace = box(1.05, .05, .078, side * .55, .37, z + .18);
       brace.rotation.y = side * .21;
     }
@@ -81,6 +87,12 @@ function createCar() {
 
   const cockpit = place(new SphereGeometry(1, 24, 12), black, 0, .85, -.13);
   cockpit.scale.set(.26, .12, .43);
+  const halo = new CatmullRomCurve3([
+    new Vector3(-.24, .88, .17), new Vector3(-.23, 1.04, -.07), new Vector3(-.15, 1.07, -.38),
+    new Vector3(0, 1.07, -.47), new Vector3(.15, 1.07, -.38), new Vector3(.23, 1.04, -.07), new Vector3(.24, .88, .17),
+  ]);
+  place(new TubeGeometry(halo, 25, .035, 8, false), carbon, 0, 0, 0);
+  box(.047, .19, .041, 0, .98, -.465);
   const headrest = place(new SphereGeometry(1, 20, 12), carbon, 0, .95, .16);
   headrest.scale.set(.145, .14, .14);
   const scoop = place(new SphereGeometry(1, 20, 12), carbon, 0, 1.14, .5);
@@ -106,21 +118,38 @@ export default function RaceCar({ position, onReady }: { position: number; onRea
     const camera = new PerspectiveCamera(37, 1, .1, 100);
     const car = createCar();
     scene.add(car);
-    const key = new DirectionalLight(0xffffff, 3);
+    const shadowCanvas = document.createElement('canvas');
+    shadowCanvas.width = shadowCanvas.height = 128;
+    const shadowContext = shadowCanvas.getContext('2d');
+    if (shadowContext) {
+      const fade = shadowContext.createRadialGradient(64, 64, 12, 64, 64, 63);
+      fade.addColorStop(0, '#000d');
+      fade.addColorStop(.52, '#0008');
+      fade.addColorStop(1, '#0000');
+      shadowContext.fillStyle = fade;
+      shadowContext.fillRect(0, 0, 128, 128);
+    }
+    const shadowTexture = new CanvasTexture(shadowCanvas);
+    const shadowMaterial = new MeshBasicMaterial({ map: shadowTexture, transparent: true, depthWrite: false });
+    const shadow = new Mesh(new PlaneGeometry(3.5, 6.5), shadowMaterial);
+    shadow.rotation.x = -Math.PI / 2;
+    scene.add(shadow);
+    const key = new DirectionalLight(0xffffff, 3.25);
     key.position.set(1, 7, -5);
-    const rim = new DirectionalLight(0xeaffad, 2.1);
+    const rim = new DirectionalLight(0xeaffad, 3.4);
     rim.position.set(-4, 3, 5);
     const fill = new DirectionalLight(0xe0f1ff, 1.15);
     fill.position.set(5, 2, 4);
-    scene.add(key, rim, fill, new AmbientLight(0xe6f4f7, 1.25));
+    scene.add(key, rim, fill, new AmbientLight(0xe6f4f7, 1.05));
     let current = 0;
     let lost = false;
     const draw = (view: number) => {
       current = view;
       if (lost) return;
-      const bearing = 2.65 + (view / 100) * 3.2;
-      const radius = 7.6 * Math.max(1, 1.28 / camera.aspect);
-      camera.position.set(Math.cos(bearing) * radius, 5.8, Math.sin(bearing) * radius);
+      const progress = view / 100;
+      const bearing = 2.66 + progress * 3.24;
+      const radius = (7.35 + .6 * Math.cos(progress * Math.PI * 2)) * Math.max(1, 1.2 / camera.aspect);
+      camera.position.set(Math.cos(bearing) * radius, 4.3 + Math.sin(progress * Math.PI) * 2.3, Math.sin(bearing) * radius);
       camera.lookAt(0, .4, 0);
       renderer.render(scene, camera);
     };
@@ -151,6 +180,9 @@ export default function RaceCar({ position, onReady }: { position: number; onRea
         materials.add(object.material);
       });
       materials.forEach(material => material.dispose());
+      shadow.geometry.dispose();
+      shadowMaterial.dispose();
+      shadowTexture.dispose();
       renderer.dispose();
     };
   }, [onReady]);

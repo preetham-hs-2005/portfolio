@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Menu, Moon, Sun, X } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, Github, Linkedin, Menu, Moon, Pause, Play, Sun, X } from 'lucide-react';
 import { achievements, certifications, experience, projects, skillGroups, type Project } from '@/lib/data';
 
 const RaceCar = lazy(() => import('@/components/RaceCar'));
@@ -43,26 +43,92 @@ function Header({ mode, onTheme }: { mode: Mode; onTheme: () => void }) {
 }
 
 function Hero() {
+  const section = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const replay = useRef(0);
+  const scrollFrame = useRef(0);
   const [position, setPosition] = useState(22);
+  const [playing, setPlaying] = useState(false);
   const [carReady, setCarReady] = useState(false);
-  return <section className="hero" id="top" aria-labelledby="hero-title">
-    <div className="hero-shell shell">
-      <p className="hero-availability"><span /> Open to AI/ML opportunities</p>
-      <h1 id="hero-title">Preetham <span>H S.</span></h1>
-      <div className="hero-track" aria-hidden="true" />
-      <div className="car-stage" data-ready={carReady || undefined} aria-hidden="true">
-        <div className="car-fallback" />
-        <Suspense fallback={null}><RaceCar position={position} onReady={setCarReady} /></Suspense>
-      </div>
-      <div className="hero-bottom">
-        <div className="hero-copy">
-          <p className="hero-role">AI / ML Engineer</p>
-          <p>Building LLM agents, computer vision models, and the software that puts them to work.</p>
-          <a href="#work" className="hero-cta">Explore my work <ArrowDown size={18} /></a>
+
+  const stopFlyby = () => {
+    cancelAnimationFrame(replay.current);
+    replay.current = 0;
+    setPlaying(false);
+  };
+
+  useEffect(() => {
+    let lastProgress = -1;
+    const syncScroll = () => {
+      if (scrollFrame.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      scrollFrame.current = requestAnimationFrame(() => {
+        scrollFrame.current = 0;
+        const hero = section.current;
+        const pin = stage.current;
+        if (!hero || !pin) return;
+        const travel = hero.offsetHeight - pin.offsetHeight;
+        if (travel <= 0) return;
+        const top = Number.parseFloat(getComputedStyle(pin).top);
+        const progress = Math.min(1, Math.max(0, (top - hero.getBoundingClientRect().top) / travel));
+        if (progress === lastProgress) return;
+        lastProgress = progress;
+        if (progress > 0 && progress < 1) stopFlyby();
+        if (!replay.current) setPosition(22 + progress * 75);
+      });
+    };
+    window.addEventListener('scroll', syncScroll, { passive: true });
+    window.addEventListener('resize', syncScroll);
+    syncScroll();
+    return () => {
+      window.removeEventListener('scroll', syncScroll);
+      window.removeEventListener('resize', syncScroll);
+      cancelAnimationFrame(scrollFrame.current);
+      cancelAnimationFrame(replay.current);
+    };
+  }, []);
+
+  const toggleFlyby = () => {
+    if (replay.current) {
+      stopFlyby();
+      return;
+    }
+    const from = position >= 96 ? 16 : position;
+    const start = performance.now();
+    setPlaying(true);
+    const play = (now: number) => {
+      const time = Math.min(1, (now - start) / 2600);
+      setPosition(from + (100 - from) * (time * time * (3 - 2 * time)));
+      if (time < 1) replay.current = requestAnimationFrame(play);
+      else stopFlyby();
+    };
+    replay.current = requestAnimationFrame(play);
+  };
+
+  return <section className="hero" id="top" aria-labelledby="hero-title" ref={section}>
+    <div className="hero-pin" ref={stage}>
+      <img className="track-photo" src="/night-circuit.webp" width="1600" height="800" alt="" fetchPriority="high" />
+      <div className="hero-shell shell">
+        <div className="hero-top">
+          <p className="hero-availability"><span /> Open to AI/ML opportunities</p>
+          <a className="hero-project" href="#f1-prediction">F1 Prediction League <ArrowUpRight size={15} /></a>
         </div>
-        <div className="car-controls">
-          {carReady && <label>Rotate the car <input type="range" min="0" max="100" value={position} onChange={event => setPosition(Number(event.target.value))} /></label>}
-          <a href="#f1-prediction">F1 Prediction League <ArrowUpRight size={15} /></a>
+        <h1 id="hero-title">Preetham <span>H S.</span></h1>
+        <div className="car-stage" data-ready={carReady || undefined} aria-hidden="true">
+          <Suspense fallback={null}><RaceCar position={position} onReady={setCarReady} /></Suspense>
+        </div>
+        <div className="hero-bottom">
+          <div className="hero-copy">
+            <p className="hero-role">AI / ML Engineer</p>
+            <p>Building LLM agents, computer vision models, and the software that puts them to work.</p>
+            <a href="#work" className="hero-cta">Explore my work <ArrowDown size={18} /></a>
+          </div>
+          {carReady && <div className="car-controls">
+            <button type="button" onClick={toggleFlyby} aria-label={playing ? 'Pause flyby' : 'Play flyby'}>{playing ? <Pause size={17} /> : <Play size={17} />}</button>
+            <label><span>Camera angle</span><input type="range" min="0" max="100" value={Math.round(position)} onChange={event => {
+              stopFlyby();
+              setPosition(Number(event.target.value));
+            }} /></label>
+          </div>}
         </div>
       </div>
     </div>
@@ -84,6 +150,7 @@ function ProjectLinks({ project }: { project: Project }) {
 function Work() {
   const [activeId, setActiveId] = useState(projects[0].id);
   const active = projects.find(project => project.id === activeId) ?? projects[0];
+  const activeIndex = projects.indexOf(active);
 
   useEffect(() => {
     const syncProject = () => {
@@ -113,7 +180,7 @@ function Work() {
       </div>
       <div className="project-detail" id="project-detail">
         <p className="sr-only" role="status">Showing {active.title}</p>
-        <div className="project-marker" aria-hidden="true">{String(projects.indexOf(active) + 1).padStart(2, '0')}</div>
+        <div className="project-marker" aria-hidden="true">{String(activeIndex + 1).padStart(2, '0')}</div>
         <article key={active.id}>
           <p className="category">{active.category}</p>
           <h3>{active.title}</h3>
@@ -123,6 +190,11 @@ function Work() {
           <Tags items={active.stack} />
           <ProjectLinks project={active} />
         </article>
+        <div className="project-pager" aria-label="Browse projects">
+          <button type="button" aria-label="Previous project" onClick={() => selectProject(projects[(activeIndex - 1 + projects.length) % projects.length].id)}><ArrowLeft size={19} /></button>
+          <span>{activeIndex + 1} / {projects.length}</span>
+          <button type="button" aria-label="Next project" onClick={() => selectProject(projects[(activeIndex + 1) % projects.length].id)}><ArrowRight size={19} /></button>
+        </div>
       </div>
     </div>
   </section>;
