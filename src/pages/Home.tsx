@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowDown, ArrowUpRight, ChevronDown, Download, FileSearch, FileText, FolderOpen, Github, Linkedin,
-  MapPin, Menu, Moon, Sun, X,
+  ArrowDown, ArrowUpRight, AudioLines, Download, Eye, FileSearch, Flag, Github, HeartHandshake, Linkedin,
+  MapPin, Menu, Mic, MonitorCog, Moon, ScanLine, Sun, X, type LucideIcon,
 } from 'lucide-react';
 import {
-  achievements, additionalProjects, certifications, experience,
-  featuredProject, selectedProjects, skillGroups, type Project,
+  achievements, certifications, experience, projects, skillGroups, type Project,
 } from '@/lib/data';
 
 const navLinks = [
@@ -119,80 +118,59 @@ function ProjectLinks({ project }: { project: Project }) {
   </div>;
 }
 
-function ProjectStack({ stack }: { stack: Project['stack'] }) {
-  return <ul className="tag-list project-stack" aria-label="Technologies used">
-    {stack.map(item => <li key={item}><span>{item}</span></li>)}
-  </ul>;
-}
+const projectIcons: Partial<Record<string, LucideIcon>> = {
+  apie: MonitorCog,
+  'village-health': Mic,
+  'document-intelligence': FileSearch,
+  'audio-denoiser': AudioLines,
+  'gaze-estimation': Eye,
+  'f1-prediction': Flag,
+  'mental-wellness': HeartHandshake,
+  'thermal-rgb': ScanLine,
+};
 
-function FeaturedProject() {
-  const project = featuredProject;
+function ProjectEntry({ project }: { project: Project }) {
+  const Icon = projectIcons[project.id];
 
-  return <article className="project-feature" id={project.id} data-reveal>
-    <div className="project-feature-copy">
-      <p className="project-category">{project.category}</p>
-      <h3>{project.title}</h3>
-      <p className="project-summary">{project.summary}</p>
-      <p className="project-contribution">{project.contribution} {project.outcome}</p>
-      <ProjectStack stack={project.stack} />
-    </div>
-    <div className="project-feature-workflow">
-      <p className="project-workflow-label">Example workflow</p>
-      <ol>
-        <li><FileSearch size={19} aria-hidden="true" /> Find project notes</li>
-        <li><FolderOpen size={19} aria-hidden="true" /> Read selected files</li>
-        <li><FileText size={19} aria-hidden="true" /> Draft a meeting brief</li>
-      </ol>
-      <p className="project-metric"><strong>221</strong><span>automated regression tests</span></p>
-    </div>
-  </article>;
-}
-
-function ProjectCard({ project }: { project: (typeof selectedProjects)[number] }) {
-  return <article className="project-card" id={project.id} data-reveal>
-    <div className="project-card-highlight">
-      <p className="project-category">{project.category}</p>
-      <p className="project-metric"><strong>{project.highlight.value}</strong><span>{project.highlight.label}</span></p>
-    </div>
-    <div className="project-card-copy">
-      <h3>{project.title}</h3>
-      <p className="project-summary">{project.summary}</p>
-      <p className="project-contribution">{project.contribution} {project.outcome}</p>
-      <div className="project-card-footer">
-        <ProjectStack stack={project.stack} />
-        <ProjectLinks project={project} />
+  return <article className="project-entry" id={project.id} aria-labelledby={`${project.id}-title`}>
+    <header className="project-entry-header">
+      <div className="project-icon" aria-hidden="true">{Icon && <Icon size={23} strokeWidth={1.65} />}</div>
+      <div>
+        <p className="project-category">{project.category}</p>
+        <h3 id={`${project.id}-title`}>{project.title}</h3>
       </div>
+    </header>
+    <p className="project-summary">{project.summary}</p>
+    <p className="project-contribution">{project.contribution}</p>
+    <div className="project-result">
+      <span>Result</span>
+      <p>{project.outcome}</p>
     </div>
-  </article>;
-}
-
-function AdditionalProject({ project }: { project: Project }) {
-  return <article className="project-row" id={project.id}>
-    <div>
-      <p className="project-category">{project.category}</p>
-      <h4>{project.title}</h4>
-      <p className="project-summary">{project.summary}</p>
-    </div>
-    <ProjectLinks project={project} />
-    <details>
-      <summary>Technical details <ChevronDown size={16} aria-hidden="true" /></summary>
-      <p className="project-contribution">{project.contribution} {project.outcome}</p>
-      <ProjectStack stack={project.stack} />
-    </details>
+    <footer className="project-entry-footer">
+      <ul className="tag-list project-stack" role="list" aria-label="Technologies used">
+        {project.stack.map(item => <li key={item}><span>{item}</span></li>)}
+      </ul>
+      <ProjectLinks project={project} />
+    </footer>
   </article>;
 }
 
 function Work() {
   return <section className="section work-section" id="work" aria-labelledby="work-heading">
     <div className="container">
-      <SectionHeading id="work-heading" index="01" eyebrow="Portfolio" title="Selected projects." />
-      <FeaturedProject />
-      <div className="project-grid">
-        {selectedProjects.map(project => <ProjectCard key={project.id} project={project} />)}
-      </div>
-      <div className="project-archive">
-        <h3>More projects</h3>
-        {additionalProjects.map(project => <AdditionalProject key={project.id} project={project} />)}
+      <SectionHeading id="work-heading" index="01" eyebrow="Portfolio" title="Projects." />
+      <div className="project-directory">
+        <nav className="project-index" aria-label="Jump to a project">
+          <p>Jump to a project</p>
+          <ul role="list">
+            {projects.map(project => <li key={project.id}>
+              <a href={`#${project.id}`}>{project.title} <ArrowDown size={15} aria-hidden="true" /></a>
+            </li>)}
+          </ul>
+        </nav>
+        <div className="project-entries">
+          {projects.map(project => <ProjectEntry key={project.id} project={project} />)}
+        </div>
       </div>
     </div>
   </section>;

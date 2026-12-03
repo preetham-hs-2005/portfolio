@@ -4,18 +4,16 @@ export type Project = {
   source?: string; demo?: string;
 };
 
-export const featuredProject: Project = {
-  id: 'apie', title: 'Adaptive Personal Intelligence Engine', category: 'Desktop AI / Systems',
-  summary: 'A local Windows assistant designed to turn learned routines into multi-step desktop tasks.',
-  contribution: 'Built a FastAPI service with Pydantic validation and SQLite storage for memories and action logs. Defined six tool capabilities and a Python approval policy for high-risk actions.',
-  outcome: 'Packaged for Windows with an NSIS installer and regression checks in CI.',
-  stack: ['Python', 'FastAPI', 'Pydantic', 'SQLite', 'Uvicorn'],
-};
-
-export const selectedProjects: (Project & { highlight: { value: string; label: string } })[] = [
+export const projects: Project[] = [
+  {
+    id: 'apie', title: 'Adaptive Personal Intelligence Engine', category: 'Desktop AI / Systems',
+    summary: 'A local Windows assistant designed to turn learned routines into multi-step desktop tasks, such as finding project notes and drafting a meeting brief.',
+    contribution: 'Built a FastAPI service with Pydantic validation and SQLite storage for memories and action logs. Defined six tool capabilities and a Python approval policy for high-risk actions.',
+    outcome: '221 automated regression tests, Windows CI, and an NSIS installer.',
+    stack: ['Python', 'FastAPI', 'Pydantic', 'SQLite', 'Uvicorn'],
+  },
   {
     id: 'village-health', title: 'AI Village Health Companion', category: 'Voice AI / Health',
-    highlight: { value: '3', label: 'languages supported' },
     summary: 'A multilingual voice companion designed for low-resource settings.',
     contribution: 'Routed speech input through a symptom classifier with a local LLaMA3 fallback, and built follow-up flows with user profiles and speech output in English, Hindi, and Kannada.',
     outcome: 'Packaged for edge deployment with offline model inference.',
@@ -23,33 +21,28 @@ export const selectedProjects: (Project & { highlight: { value: string; label: s
     source: 'https://github.com/VishwaMohan7/AI-village-health-companion',
   },
   {
-    id: 'audio-denoiser', title: 'Audio Denoiser', category: 'Deep Learning / Audio',
-    highlight: { value: '11,572', label: 'paired training samples' },
-    summary: 'Speech enhancement through a spectrogram-based neural network.',
-    contribution: 'Trained a roughly 7.8M-parameter 1D U-Net on paired noisy and clean audio at 16 kHz, using a lazy-loading PyTorch dataset.',
-    outcome: 'Served denoised downloads through a Flask API using Griffin-Lim waveform reconstruction.',
-    stack: ['Python', 'PyTorch', 'TensorFlow', 'Flask', 'NumPy'],
-    source: 'https://github.com/VishwaMohan7/audio-denoiser',
-  },
-  {
-    id: 'gaze-estimation', title: 'Real-Time Gaze Estimation', category: 'Computer Vision / Interaction',
-    highlight: { value: '5 or 9', label: 'calibration points' },
-    summary: 'A gaze-to-cursor system calibrated for individual users.',
-    contribution: 'Architected a seven-module pipeline with quadratic calibration, MediaPipe head-pose compensation, and adaptive blink detection based on each user’s EAR baseline.',
-    outcome: 'Stable, low-latency cursor control with fewer false blink detections than fixed thresholds.',
-    stack: ['Python', 'OpenCV', 'MediaPipe', 'NumPy'],
-    source: 'https://github.com/preetham-hs-2005/Implementation-of-a-Real-Time-Gaze-Estimation-System',
-  },
-];
-
-export const additionalProjects: Project[] = [
-  {
     id: 'document-intelligence', title: 'AI Document Intelligence', category: 'RAG / Document AI',
     summary: 'A document research system for grounded answers and comparison across sources.',
     contribution: 'Designed LangChain workflows for query analysis, multi-document comparison, citations, and web-assisted retrieval. Used FAISS embeddings to ground responses in source documents.',
     outcome: 'Containerized the retrieval pipeline with Docker for portable deployment.',
     stack: ['Python', 'LangChain', 'FAISS', 'OpenAI', 'Docker'],
     source: 'https://github.com/preetham-hs-2005/RAG-ChatBot',
+  },
+  {
+    id: 'audio-denoiser', title: 'Audio Denoiser', category: 'Deep Learning / Audio',
+    summary: 'Speech enhancement through a spectrogram-based neural network.',
+    contribution: 'Trained a roughly 7.8M-parameter 1D U-Net on 11,572 pairs of noisy and clean audio at 16 kHz, using a lazy-loading PyTorch dataset.',
+    outcome: 'Served denoised downloads through a Flask API using Griffin-Lim waveform reconstruction.',
+    stack: ['Python', 'PyTorch', 'TensorFlow', 'Flask', 'NumPy'],
+    source: 'https://github.com/VishwaMohan7/audio-denoiser',
+  },
+  {
+    id: 'gaze-estimation', title: 'Real-Time Gaze Estimation', category: 'Computer Vision / Interaction',
+    summary: 'A gaze-to-cursor system calibrated for individual users.',
+    contribution: 'Architected a seven-module pipeline with 5- or 9-point quadratic calibration, MediaPipe head-pose compensation, and adaptive blink detection based on each user’s EAR baseline.',
+    outcome: 'Stable, low-latency cursor control with fewer false blink detections than fixed thresholds.',
+    stack: ['Python', 'OpenCV', 'MediaPipe', 'NumPy'],
+    source: 'https://github.com/preetham-hs-2005/Implementation-of-a-Real-Time-Gaze-Estimation-System',
   },
   {
     id: 'f1-prediction', title: 'F1 Prediction League', category: 'Product / Analytics',
