@@ -214,7 +214,19 @@ function Credentials() {
     <SectionHeading id="credentials-heading" index="05" eyebrow="Beyond the projects" title="Recognition & learning." description="Hackathons, technical training, and the habit of continuing to learn." />
     <div className="credentials-grid" data-reveal>
       <div><h3 className="list-label">Achievements</h3><div className="credential-list">{achievements.map(item => <div className="credential-row" key={item.name}><strong>{item.name}</strong><span>{item.detail}</span></div>)}</div></div>
-      <div><h3 className="list-label">Certifications & training</h3><div className="credential-list">{certifications.map(item => <div className="credential-row" key={item.name}><strong>{item.name}</strong><span>{item.issuer}</span></div>)}</div><p className="credential-note">Credentials listed on the resume; verification links are not available here.</p></div>
+      <div>
+        <h3 className="list-label">Certifications & training</h3>
+        <div className="credential-list">
+          {certifications.map(item => <div className="credential-row" key={item.name}>
+            <strong>{item.name}</strong>
+            {item.verificationUrl
+              ? <a className="credential-verify" href={item.verificationUrl} target="_blank" rel="noopener noreferrer" aria-label={`Verify ${item.name} from ${item.issuer} on Credly`}>
+                  {item.issuer} · Verify <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              : <span>{item.issuer}</span>}
+          </div>)}
+        </div>
+      </div>
     </div>
   </div></section>;
 }

@@ -97,7 +97,12 @@ export const skillGroups = [
   { title: 'Cloud', items: ['Google Cloud (GCP)', 'Cloud Functions', 'Cloud Run', 'Cloud SQL', 'Firebase', 'Data Connect', 'AWS', 'Oracle Cloud'] },
 ];
 
-export const certifications = [
+export const certifications: { name: string; issuer: string; verificationUrl?: string }[] = [
+  {
+    name: 'Claude Certified Developer - Foundations',
+    issuer: 'Anthropic',
+    verificationUrl: 'https://www.credly.com/badges/4b9dcf71-15d9-479f-ad0c-938302d124af',
+  },
   { name: 'Generative AI for Software Development', issuer: 'IBM' },
   { name: 'Classifying Data using IBM Granite', issuer: 'IBM' },
   { name: 'API Fundamentals — Student Expert', issuer: 'Postman' },
