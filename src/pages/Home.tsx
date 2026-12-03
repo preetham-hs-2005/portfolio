@@ -1,10 +1,8 @@
-import { useState } from 'react';
-import type { LucideIcon } from 'lucide-react';
-import {
-  ArrowDown, ArrowRight, ArrowUpRight, AudioLines, Download, Eye, FileSearch, Flag,
-  Github, HeartHandshake, Linkedin, Mic, MonitorCog, Moon, ScanLine, Sun,
-} from 'lucide-react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Menu, Moon, Sun, X } from 'lucide-react';
 import { achievements, certifications, experience, projects, skillGroups, type Project } from '@/lib/data';
+
+const RaceCar = lazy(() => import('@/components/RaceCar'));
 
 type Mode = 'light' | 'dark';
 
@@ -18,38 +16,57 @@ const navLinks = [
   ['Skills', '#skills'], ['Credentials', '#credentials'], ['Contact', '#contact'],
 ];
 
-const projectDisplay: Partial<Record<string, { label: string; icon: LucideIcon; color: string }>> = {
-  apie: { label: 'Desktop AI', icon: MonitorCog, color: 'yellow' },
-  'village-health': { label: 'Village Health', icon: Mic, color: 'pink' },
-  'document-intelligence': { label: 'Document AI', icon: FileSearch, color: 'mint' },
-  'audio-denoiser': { label: 'Audio Denoiser', icon: AudioLines, color: 'peach' },
-  'gaze-estimation': { label: 'Gaze Tracking', icon: Eye, color: 'mint' },
-  'f1-prediction': { label: 'F1 League', icon: Flag, color: 'peach' },
-  'mental-wellness': { label: 'Mental Wellness', icon: HeartHandshake, color: 'pink' },
-  'thermal-rgb': { label: 'Wound Masks', icon: ScanLine, color: 'yellow' },
-};
-
-function Sidebar({ mode, onTheme }: { mode: Mode; onTheme: () => void }) {
-  return <header className="sidebar">
-    <div className="identity">
-      <a href="#work" className="portrait-link" aria-label="Preetham H S, projects">
-        <img src="/preetham-portrait-2026.png" alt="" width="1099" height="1431" />
-      </a>
-      <div><p className="name">Preetham H S</p><p className="role">AI / ML Engineer</p></div>
-    </div>
-    <div className="sidebar-main">
-      <p className="availability"><span /> Open to AI/ML opportunities</p>
-      <nav aria-label="Portfolio navigation">
-        {navLinks.map(([label, href]) => <a key={href} href={href}>{label}<ArrowRight size={15} aria-hidden="true" /></a>)}
+function Header({ mode, onTheme }: { mode: Mode; onTheme: () => void }) {
+  const [open, setOpen] = useState(false);
+  return <header className="header" onKeyDown={event => {
+    if (event.key === 'Escape' && open) {
+      setOpen(false);
+      event.currentTarget.querySelector<HTMLButtonElement>('.menu-toggle')?.focus();
+    }
+  }}>
+    <div className="header-inner shell">
+      <a href="#top" className="wordmark" aria-label="Preetham H S, back to top">P<span>HS</span></a>
+      <nav id="main-navigation" className={open ? 'is-open' : ''} aria-label="Portfolio navigation">
+        {navLinks.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
       </nav>
-      <div className="sidebar-actions">
-        <a href={resume} download><Download size={17} /> Résumé</a>
+      <div className="header-actions">
+        <a className="header-resume" href={resume} download>Résumé <Download size={16} /></a>
         <button type="button" aria-label={`Switch to ${mode === 'dark' ? 'light' : 'dark'} mode`} onClick={onTheme}>
           {mode === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+        <button type="button" className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-controls="main-navigation" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
     </div>
   </header>;
+}
+
+function Hero() {
+  const [position, setPosition] = useState(22);
+  const [carReady, setCarReady] = useState(false);
+  return <section className="hero" id="top" aria-labelledby="hero-title">
+    <div className="hero-shell shell">
+      <p className="hero-availability"><span /> Open to AI/ML opportunities</p>
+      <h1 id="hero-title">Preetham <span>H S.</span></h1>
+      <div className="hero-track" aria-hidden="true" />
+      <div className="car-stage" data-ready={carReady || undefined} aria-hidden="true">
+        <div className="car-fallback" />
+        <Suspense fallback={null}><RaceCar position={position} onReady={setCarReady} /></Suspense>
+      </div>
+      <div className="hero-bottom">
+        <div className="hero-copy">
+          <p className="hero-role">AI / ML Engineer</p>
+          <p>Building LLM agents, computer vision models, and the software that puts them to work.</p>
+          <a href="#work" className="hero-cta">Explore my work <ArrowDown size={18} /></a>
+        </div>
+        <div className="car-controls">
+          {carReady && <label>Rotate the car <input type="range" min="0" max="100" value={position} onChange={event => setPosition(Number(event.target.value))} /></label>}
+          <a href="#f1-prediction">F1 Prediction League <ArrowUpRight size={15} /></a>
+        </div>
+      </div>
+    </div>
+  </section>;
 }
 
 function Tags({ items }: { items: string[] }) {
@@ -64,73 +81,55 @@ function ProjectLinks({ project }: { project: Project }) {
   </div>;
 }
 
-function Explorer() {
-  const [activeId, setActiveId] = useState(() =>
-    projects.find(project => `#${project.id}` === location.hash)?.id ?? projects[0].id);
-  const [angle, setAngle] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 24);
+function Work() {
+  const [activeId, setActiveId] = useState(projects[0].id);
   const active = projects.find(project => project.id === activeId) ?? projects[0];
 
-  return <section className="work" id="work" aria-labelledby="work-title">
-    <div className="work-heading">
-      <h1 id="work-title">Project explorer</h1>
-      <p>{projects.length} projects across applied AI, computer vision, and web products.</p>
-    </div>
-    <div className="explorer">
-      <div className="board">
-        <div className="board-heading">
-          <p>Select a project</p>
-          <label>View angle <input type="range" min="0" max="36" value={angle} onChange={event => setAngle(Number(event.target.value))} /><output>{angle}°</output></label>
-        </div>
-        <div className="board-stage">
-          <div className="board-grid" style={{ transform: `rotateX(${angle}deg)` }} role="group" aria-label="Projects">
-            {projects.map(project => {
-              const display = projectDisplay[project.id];
-              const Icon = display?.icon ?? MonitorCog;
-              return <button
-                type="button"
-                key={project.id}
-                className="project-tile"
-                data-color={display?.color ?? 'yellow'}
-                aria-label={project.title}
-                aria-pressed={active.id === project.id}
-                aria-controls="selected-project"
-                onClick={() => setActiveId(project.id)}
-              >
-                <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
-                <span>{display?.label ?? project.title}</span>
-                <ArrowUpRight className="tile-arrow" size={14} aria-hidden="true" />
-              </button>;
-            })}
-          </div>
-        </div>
+  useEffect(() => {
+    const syncProject = () => {
+      const id = location.hash.slice(1);
+      if (!projects.some(project => project.id === id)) return;
+      setActiveId(id);
+      document.getElementById('work')?.scrollIntoView();
+    };
+    syncProject();
+    window.addEventListener('hashchange', syncProject);
+    return () => window.removeEventListener('hashchange', syncProject);
+  }, []);
+
+  const selectProject = (id: string) => {
+    setActiveId(id);
+    history.replaceState(null, '', `#${id}`);
+  };
+
+  return <section className="work content-section shell" id="work" aria-labelledby="work-title">
+    <div className="work-header"><h2 id="work-title">Selected work.</h2><p>{projects.length} projects</p></div>
+    <div className="project-layout">
+      <div className="project-selector" role="group" aria-label="Choose a project">
+        {projects.map((project, index) => <button type="button" key={project.id} aria-pressed={active.id === project.id} aria-controls="project-detail" onClick={() => selectProject(project.id)}>
+          <span className="project-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <span>{project.title}</span><ArrowUpRight size={16} aria-hidden="true" />
+        </button>)}
       </div>
-      <aside className="project-focus" id="selected-project" aria-label="Selected project">
-        <div aria-live="polite">
-          <div key={active.id} className="focus-content"><p className="category">{active.category}</p>
-          <h2>{active.title}</h2>
-          <p className="focus-result">{active.outcome}</p></div>
-        </div>
-        <a className="project-jump" href={`#${active.id}`}>Read project details <ArrowDown size={17} /></a>
-      </aside>
-    </div>
-    <div className="project-list">
-      <h2>Project details</h2>
-      {projects.map(project => <article key={project.id} id={project.id} className="project-row" aria-labelledby={`${project.id}-title`}>
-        <div><p className="category">{project.category}</p><h3 id={`${project.id}-title`}>{project.title}</h3></div>
-        <div className="project-description">
-          <p className="summary">{project.summary}</p>
-          <p>{project.contribution}</p>
-          <p className="result">{project.outcome}</p>
-          <Tags items={project.stack} />
-          <ProjectLinks project={project} />
-        </div>
-      </article>)}
+      <div className="project-detail" id="project-detail">
+        <p className="sr-only" role="status">Showing {active.title}</p>
+        <div className="project-marker" aria-hidden="true">{String(projects.indexOf(active) + 1).padStart(2, '0')}</div>
+        <article key={active.id}>
+          <p className="category">{active.category}</p>
+          <h3>{active.title}</h3>
+          <p className="summary">{active.summary}</p>
+          <p className="contribution">{active.contribution}</p>
+          <p className="result">{active.outcome}</p>
+          <Tags items={active.stack} />
+          <ProjectLinks project={active} />
+        </article>
+      </div>
     </div>
   </section>;
 }
 
 function Experience() {
-  return <section className="content-section" id="experience" aria-labelledby="experience-title">
+  return <section className="content-section shell" id="experience" aria-labelledby="experience-title">
     <h2 id="experience-title">Experience</h2>
     {experience.map(item => <article className="experience-row" key={item.company}>
       <div><p className="category">{item.date}</p><p>{item.place}</p></div>
@@ -140,9 +139,10 @@ function Experience() {
 }
 
 function About() {
-  return <section className="content-section about" id="about" aria-labelledby="about-title">
-    <h2 id="about-title">About</h2>
+  return <section className="content-section about shell" id="about" aria-labelledby="about-title">
+    <div className="about-photo"><img src="/preetham-portrait-2026.png" alt="Preetham H S" width="1099" height="1431" loading="lazy" /></div>
     <div>
+      <h2 id="about-title">About me.</h2>
       <p>I work across the stack, from evaluating machine learning models to building interfaces people can use.</p>
       <p>I’m studying Artificial Intelligence and Machine Learning at BNM Institute of Technology in Bengaluru. I graduate in 2027 and currently hold a 9.0/10 CGPA.</p>
     </div>
@@ -150,7 +150,7 @@ function About() {
 }
 
 function Skills() {
-  return <section className="content-section" id="skills" aria-labelledby="skills-title">
+  return <section className="content-section shell" id="skills" aria-labelledby="skills-title">
     <h2 id="skills-title">Skills</h2>
     <div className="skills-grid">{skillGroups.map(group => <article key={group.title}>
       <h3>{group.title}</h3><Tags items={group.items} />
@@ -159,7 +159,7 @@ function Skills() {
 }
 
 function Credentials() {
-  return <section className="content-section" id="credentials" aria-labelledby="credentials-title">
+  return <section className="content-section shell" id="credentials" aria-labelledby="credentials-title">
     <h2 id="credentials-title">Credentials</h2>
     <div className="credentials-grid">
       <div>
@@ -182,7 +182,7 @@ function Credentials() {
 }
 
 function Contact() {
-  return <footer className="content-section contact" id="contact" aria-labelledby="contact-title">
+  return <footer className="content-section contact shell" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Contact</h2>
     <a className="contact-email" href={`mailto:${email}`}>{email} <ArrowUpRight size={21} /></a>
     <div className="contact-links">
@@ -204,12 +204,8 @@ export default function Home({ initialMode }: { initialMode: Mode }) {
 
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <div className="workspace">
-      <Sidebar mode={mode} onTheme={toggleTheme} />
-      <div className="workspace-body">
-        <main id="main" tabIndex={-1}><Explorer /><Experience /><About /><Skills /><Credentials /></main>
-        <Contact />
-      </div>
-    </div>
+    <Header mode={mode} onTheme={toggleTheme} />
+    <main id="main" tabIndex={-1}><Hero /><Work /><Experience /><About /><Skills /><Credentials /></main>
+    <Contact />
   </>;
 }
