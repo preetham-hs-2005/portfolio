@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowDown, ArrowUpRight, Download, Github, Linkedin,
+  ArrowDown, ArrowUpRight, ChevronDown, Download, FileSearch, FileText, FolderOpen, Github, Linkedin,
   MapPin, Menu, Moon, Sun, X,
 } from 'lucide-react';
-import { achievements, certifications, experience, projects, skillGroups, type Project } from '@/lib/data';
+import {
+  achievements, additionalProjects, certifications, experience,
+  featuredProject, selectedProjects, skillGroups, type Project,
+} from '@/lib/data';
 
 const navLinks = [
   { label: 'Work', href: '#work' },
@@ -107,47 +110,90 @@ function Marquee() {
   return <div className="marquee" aria-label={words.join(', ')}><div className="marquee-track" aria-hidden="true">{[0, 1].map(copy => <div className="marquee-set" key={copy}>{words.map(word => <span key={word}>{word}<b>✳</b></span>)}</div>)}</div></div>;
 }
 
-function ProjectArt({ id, number }: { id: string; number: string }) {
-  const motifs: Record<string, string> = {
-    apie: 'M42 116 Q118 15 194 116 T346 116 M52 68 Q118 170 194 68 T336 68',
-    'village-health': 'M20 92 H62 L78 42 L98 143 L120 70 L141 109 L163 27 L184 154 L204 82 L226 111 L243 54 L262 92 H380',
-    'document-intelligence': 'M55 32 H182 V144 H55 Z M111 20 H248 V132 H182 M179 44 H318 V157 H248',
-    'audio-denoiser': 'M20 94 Q39 94 50 54 Q60 155 74 94 Q88 12 101 94 Q117 179 129 94 Q143 36 158 94 Q170 153 187 94 Q203 6 218 94 Q234 164 249 94 Q264 36 280 94 Q299 136 312 94 Q330 58 346 94 H380',
-    'gaze-estimation': 'M35 92 Q200 -22 365 92 Q200 206 35 92 Z M200 92 m-48 0 a48 48 0 1 0 96 0 a48 48 0 1 0 -96 0',
-    'f1-prediction': 'M44 130 L112 130 L112 44 L200 44 L200 100 L286 100 L286 43 L355 43 M44 130 Q60 162 91 150',
-    'mental-wellness': 'M22 98 H100 L118 64 L142 132 L166 43 L189 154 L215 80 L237 105 H380',
-    'thermal-rgb': 'M62 124 Q45 54 105 38 Q170 14 196 79 Q218 139 272 130 Q348 102 339 44 M61 141 Q153 125 185 163 Q223 191 337 143',
-  };
-  return <div className={`project-art art-${id}`} aria-hidden="true"><span className="art-coordinate">PHS / {number}</span><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet"><circle cx="200" cy="90" r="69" className="art-circle" /><circle cx="200" cy="90" r="25" className="art-circle art-circle-inner" /><path d={motifs[id]} className="art-path" /></svg><span className="art-corner">{id.replace(/-/g, ' ').toUpperCase()}</span></div>;
+function ProjectLinks({ project }: { project: Project }) {
+  if (!project.source && !project.demo) return null;
+
+  return <div className="project-links">
+    {project.source && <a href={project.source} target="_blank" rel="noopener noreferrer" aria-label={`View source for ${project.title}`}>Source <ArrowUpRight size={15} /></a>}
+    {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Open live demo for ${project.title}`}>Live site <ArrowUpRight size={15} /></a>}
+  </div>;
 }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  return (
-    <article className="project-card" id={project.id} data-reveal onPointerMove={event => { if (event.pointerType !== 'mouse') return; const rect = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`); event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`); }}>
-      <ProjectArt id={project.id} number={String(index + 1).padStart(2, '0')} />
-      <div className="project-top"><span className="project-number">{String(index + 1).padStart(2, '0')}</span><span className="project-category">{project.category}</span></div>
-      <div className="project-body">
-        <h3>{project.title}</h3>
-        <p className="project-summary">{project.summary}</p>
-        <p className="project-contribution">{project.contribution}</p>
+function ProjectStack({ stack }: { stack: Project['stack'] }) {
+  return <ul className="tag-list project-stack" aria-label="Technologies used">
+    {stack.map(item => <li key={item}><span>{item}</span></li>)}
+  </ul>;
+}
+
+function FeaturedProject() {
+  const project = featuredProject;
+
+  return <article className="project-feature" id={project.id} data-reveal>
+    <div className="project-feature-copy">
+      <p className="project-category">{project.category}</p>
+      <h3>{project.title}</h3>
+      <p className="project-summary">{project.summary}</p>
+      <p className="project-contribution">{project.contribution} {project.outcome}</p>
+      <ProjectStack stack={project.stack} />
+    </div>
+    <div className="project-feature-workflow">
+      <p className="project-workflow-label">Example workflow</p>
+      <ol>
+        <li><FileSearch size={19} aria-hidden="true" /> Find project notes</li>
+        <li><FolderOpen size={19} aria-hidden="true" /> Read selected files</li>
+        <li><FileText size={19} aria-hidden="true" /> Draft a meeting brief</li>
+      </ol>
+      <p className="project-metric"><strong>221</strong><span>automated regression tests</span></p>
+    </div>
+  </article>;
+}
+
+function ProjectCard({ project }: { project: (typeof selectedProjects)[number] }) {
+  return <article className="project-card" id={project.id} data-reveal>
+    <div className="project-card-highlight">
+      <p className="project-category">{project.category}</p>
+      <p className="project-metric"><strong>{project.highlight.value}</strong><span>{project.highlight.label}</span></p>
+    </div>
+    <div className="project-card-copy">
+      <h3>{project.title}</h3>
+      <p className="project-summary">{project.summary}</p>
+      <p className="project-contribution">{project.contribution} {project.outcome}</p>
+      <div className="project-card-footer">
+        <ProjectStack stack={project.stack} />
+        <ProjectLinks project={project} />
       </div>
-      <div className="project-bottom">
-        <div className="project-outcome"><span>OUTCOME / STATUS</span><p>{project.outcome}</p></div>
-        <div className="tag-list" aria-label="Technologies used">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
-        {(project.source || project.demo) && <div className="project-links">
-          {project.source && <a href={project.source} target="_blank" rel="noopener noreferrer" aria-label={`View source for ${project.title}`}>Source <ArrowUpRight size={15} /></a>}
-          {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Open live demo for ${project.title}`}>Live site <ArrowUpRight size={15} /></a>}
-        </div>}
-      </div>
-    </article>
-  );
+    </div>
+  </article>;
+}
+
+function AdditionalProject({ project }: { project: Project }) {
+  return <article className="project-row" id={project.id}>
+    <div>
+      <p className="project-category">{project.category}</p>
+      <h4>{project.title}</h4>
+      <p className="project-summary">{project.summary}</p>
+    </div>
+    <ProjectLinks project={project} />
+    <details>
+      <summary>Technical details <ChevronDown size={16} aria-hidden="true" /></summary>
+      <p className="project-contribution">{project.contribution} {project.outcome}</p>
+      <ProjectStack stack={project.stack} />
+    </details>
+  </article>;
 }
 
 function Work() {
   return <section className="section work-section" id="work" aria-labelledby="work-heading">
     <div className="container">
-      <SectionHeading id="work-heading" index="01" eyebrow="Selected work" title="Built to be useful." description="Eight projects across agentic AI, computer vision, health, and full-stack products. Each one reflects a different problem worth solving." />
-      <div className="project-grid">{projects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}</div>
+      <SectionHeading id="work-heading" index="01" eyebrow="Portfolio" title="Selected projects." />
+      <FeaturedProject />
+      <div className="project-grid">
+        {selectedProjects.map(project => <ProjectCard key={project.id} project={project} />)}
+      </div>
+      <div className="project-archive">
+        <h3>More projects</h3>
+        {additionalProjects.map(project => <AdditionalProject key={project.id} project={project} />)}
+      </div>
     </div>
   </section>;
 }

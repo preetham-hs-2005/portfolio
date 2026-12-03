@@ -4,22 +4,45 @@ export type Project = {
   source?: string; demo?: string;
 };
 
-export const projects: Project[] = [
-  {
-    id: 'apie', title: 'Adaptive Personal Intelligence Engine', category: 'Desktop AI / Systems',
-    summary: 'A local Windows assistant designed to turn routines into multi-step tasks, such as gathering project notes for a meeting brief.',
-    contribution: 'Built a FastAPI service with Pydantic validation and SQLite storage for memories and action logs. Defined six tool capabilities and a Python approval policy for high-risk actions.',
-    outcome: '221 automated regression tests, Windows CI, and an NSIS installer.',
-    stack: ['Python', 'FastAPI', 'Pydantic', 'SQLite', 'Uvicorn'],
-  },
+export const featuredProject: Project = {
+  id: 'apie', title: 'Adaptive Personal Intelligence Engine', category: 'Desktop AI / Systems',
+  summary: 'A local Windows assistant designed to turn learned routines into multi-step desktop tasks.',
+  contribution: 'Built a FastAPI service with Pydantic validation and SQLite storage for memories and action logs. Defined six tool capabilities and a Python approval policy for high-risk actions.',
+  outcome: 'Packaged for Windows with an NSIS installer and regression checks in CI.',
+  stack: ['Python', 'FastAPI', 'Pydantic', 'SQLite', 'Uvicorn'],
+};
+
+export const selectedProjects: (Project & { highlight: { value: string; label: string } })[] = [
   {
     id: 'village-health', title: 'AI Village Health Companion', category: 'Voice AI / Health',
+    highlight: { value: '3', label: 'languages supported' },
     summary: 'A multilingual voice companion designed for low-resource settings.',
-    contribution: 'Routed speech input through a symptom classifier with a local LLaMA3 fallback, and built follow-up flows with user profiles and English, Hindi, and Kannada speech output.',
+    contribution: 'Routed speech input through a symptom classifier with a local LLaMA3 fallback, and built follow-up flows with user profiles and speech output in English, Hindi, and Kannada.',
     outcome: 'Packaged for edge deployment with offline model inference.',
     stack: ['Python', 'Ollama', 'LLaMA3', 'Streamlit', 'gTTS', 'Scikit-learn'],
     source: 'https://github.com/VishwaMohan7/AI-village-health-companion',
   },
+  {
+    id: 'audio-denoiser', title: 'Audio Denoiser', category: 'Deep Learning / Audio',
+    highlight: { value: '11,572', label: 'paired training samples' },
+    summary: 'Speech enhancement through a spectrogram-based neural network.',
+    contribution: 'Trained a roughly 7.8M-parameter 1D U-Net on paired noisy and clean audio at 16 kHz, using a lazy-loading PyTorch dataset.',
+    outcome: 'Served denoised downloads through a Flask API using Griffin-Lim waveform reconstruction.',
+    stack: ['Python', 'PyTorch', 'TensorFlow', 'Flask', 'NumPy'],
+    source: 'https://github.com/VishwaMohan7/audio-denoiser',
+  },
+  {
+    id: 'gaze-estimation', title: 'Real-Time Gaze Estimation', category: 'Computer Vision / Interaction',
+    highlight: { value: '5 or 9', label: 'calibration points' },
+    summary: 'A gaze-to-cursor system calibrated for individual users.',
+    contribution: 'Architected a seven-module pipeline with quadratic calibration, MediaPipe head-pose compensation, and adaptive blink detection based on each user’s EAR baseline.',
+    outcome: 'Stable, low-latency cursor control with fewer false blink detections than fixed thresholds.',
+    stack: ['Python', 'OpenCV', 'MediaPipe', 'NumPy'],
+    source: 'https://github.com/preetham-hs-2005/Implementation-of-a-Real-Time-Gaze-Estimation-System',
+  },
+];
+
+export const additionalProjects: Project[] = [
   {
     id: 'document-intelligence', title: 'AI Document Intelligence', category: 'RAG / Document AI',
     summary: 'A document research system for grounded answers and comparison across sources.',
@@ -27,22 +50,6 @@ export const projects: Project[] = [
     outcome: 'Containerized the retrieval pipeline with Docker for portable deployment.',
     stack: ['Python', 'LangChain', 'FAISS', 'OpenAI', 'Docker'],
     source: 'https://github.com/preetham-hs-2005/RAG-ChatBot',
-  },
-  {
-    id: 'audio-denoiser', title: 'Audio Denoiser', category: 'Deep Learning / Audio',
-    summary: 'Speech enhancement through a spectrogram-based neural network.',
-    contribution: 'Trained a roughly 7.8M-parameter 1D U-Net on 11,572 noisy and clean audio pairs. Built a lazy-loading dataset pipeline and a Flask API for denoised downloads.',
-    outcome: 'Served audio reconstruction through Griffin-Lim phase recovery.',
-    stack: ['Python', 'PyTorch', 'TensorFlow', 'Flask', 'NumPy'],
-    source: 'https://github.com/VishwaMohan7/audio-denoiser',
-  },
-  {
-    id: 'gaze-estimation', title: 'Real-Time Gaze Estimation', category: 'Computer Vision / Interaction',
-    summary: 'A gaze-to-cursor system calibrated for individual users.',
-    contribution: 'Architected a seven-module pipeline with quadratic calibration, MediaPipe head-pose compensation, and adaptive blink detection based on each user’s EAR baseline.',
-    outcome: 'Stable, low-latency cursor control with fewer false blink detections than fixed thresholds.',
-    stack: ['Python', 'OpenCV', 'MediaPipe', 'NumPy'],
-    source: 'https://github.com/preetham-hs-2005/Implementation-of-a-Real-Time-Gaze-Estimation-System',
   },
   {
     id: 'f1-prediction', title: 'F1 Prediction League', category: 'Product / Analytics',
@@ -73,8 +80,8 @@ export const projects: Project[] = [
 export const experience = [
   {
     role: 'Internal Deployed Engineer Intern', company: 'Subhanu Technologies', date: 'Jul 2026 — Present', place: 'Bengaluru',
-    description: 'Built a five-agent HR onboarding workflow with Google ADK and automated business reporting with Vertex AI. Integrated BigQuery, AWS Cost Explorer, OpenAI, and Zoom billing through read-only Python MCP tools, PostgreSQL, and a React spend dashboard. Added milestone invoicing, payment tracking, SHA-256 integrity checks, and budget alerts on Cloud Run.',
-    tags: ['Google ADK', 'Vertex AI', 'MCP', 'PostgreSQL', 'React', 'Cloud Run'],
+    description: 'Built a five-agent HR onboarding workflow with Google ADK and automated business reporting with Vertex AI. Built a React and TypeScript spend dashboard backed by PostgreSQL and read-only Python MCP tools for BigQuery, AWS Cost Explorer, OpenAI, and Zoom. Added milestone invoicing, SHA-256 integrity checks, and Cloud Run budget alerts, and integrated Firebase Auth, Secret Manager, and Cloud SQL in development.',
+    tags: ['Google ADK', 'Vertex AI', 'MCP', 'PostgreSQL', 'React', 'TypeScript', 'Cloud Run'],
   },
   {
     role: 'Software Engineer Intern — NLP / ML', company: 'Flying Stock Technologies', date: 'Mar 2025 — Apr 2025', place: 'Bengaluru',
@@ -89,12 +96,12 @@ export const experience = [
 ];
 
 export const skillGroups = [
-  { title: 'Agentic AI & LLM', items: ['Google ADK', 'Vertex AI', 'Gemini', 'LangChain', 'RAG', 'Ollama', 'LLaMA3', 'Prompt Engineering', 'Multi-Agent Orchestration'] },
+  { title: 'Agentic AI & LLM', items: ['Google ADK', 'Vertex AI', 'Gemini', 'LangChain', 'RAG', 'Ollama', 'LLaMA3', 'Prompt Engineering', 'Multi-Agent Orchestration', 'Claude', 'ChatGPT', 'LlamaIndex', 'Embeddings', 'Hugging Face', 'Vector Databases'] },
   { title: 'AI / ML', items: ['NLP', 'Transformer Models', 'Scikit-learn', 'PyTorch', 'TensorFlow', 'FAISS', 'Classification', 'Hyperparameter Optimization', 'OpenCV', 'MediaPipe'] },
-  { title: 'Data Engineering', items: ['Pandas', 'NumPy', 'SQL', 'Data Augmentation', 'ETL Pipelines', 'Feature Engineering', 'STFT', 'Tokenization'] },
-  { title: 'Backend', items: ['Python', 'Node.js', 'Express.js', 'FastAPI', 'Flask', 'REST APIs', 'MCP', 'React', 'TypeScript', 'PostgreSQL', 'SQL', 'MySQL', 'MongoDB', 'SQLite', 'Redis', 'Firebase', 'Firestore', 'JWT'] },
-  { title: 'DevOps & Deployment', items: ['Docker', 'Git', 'CI/CD', 'GitHub Actions', 'Model Deployment', 'Unit Testing', 'Postman', 'Streamlit', 'VS Code'] },
-  { title: 'Cloud', items: ['Google Cloud (GCP)', 'Cloud Functions', 'Cloud Run', 'Cloud SQL', 'Firebase', 'Data Connect', 'AWS'] },
+  { title: 'Data Engineering', items: ['Pandas', 'NumPy', 'SQL', 'Data Augmentation', 'ETL Pipelines', 'Feature Engineering', 'STFT', 'Tokenization', 'Data Science', 'Data Pipelines'] },
+  { title: 'Full-Stack Engineering', items: ['Python', 'Node.js', 'Express.js', 'FastAPI', 'Flask', 'REST APIs', 'MCP', 'React', 'TypeScript', 'PostgreSQL', 'SQL', 'MySQL', 'MongoDB', 'SQLite', 'Redis', 'Firebase', 'Firestore', 'JWT'] },
+  { title: 'DevOps & MLOps', items: ['Docker', 'Git', 'CI/CD', 'GitHub Actions', 'Model Deployment', 'Unit Testing', 'Postman', 'Streamlit', 'VS Code', 'MLOps', 'Observability', 'Automation'] },
+  { title: 'Cloud', items: ['Google Cloud (GCP)', 'Cloud Functions', 'Cloud Run', 'Cloud SQL', 'Firebase', 'Data Connect', 'AWS', 'Oracle Cloud'] },
 ];
 
 export const certifications = [
