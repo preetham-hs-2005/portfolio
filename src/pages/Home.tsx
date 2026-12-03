@@ -1,285 +1,242 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import type { PointerEvent, ReactNode } from 'react';
 import {
-  ArrowDown, ArrowUpRight, AudioLines, Download, Eye, FileSearch, Flag, Github, HeartHandshake, Linkedin,
-  MapPin, Menu, Mic, MonitorCog, Moon, ScanLine, Sun, X, type LucideIcon,
+  ArrowDown, ArrowRight, ArrowUpRight, AudioLines, Award, Download, Eye, FileSearch, Flag,
+  Github, HeartHandshake, Linkedin, Mail, MapPin, Menu, Mic, MonitorCog, Moon, ScanLine, Sun, X, type LucideIcon,
 } from 'lucide-react';
-import {
-  achievements, certifications, experience, projects, skillGroups, type Project,
-} from '@/lib/data';
+import { achievements, certifications, experience, projects, skillGroups, type Project } from '@/lib/data';
 
-const navLinks = [
-  { label: 'Work', href: '#work' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Credentials', href: '#credentials' },
-  { label: 'Contact', href: '#contact' },
-];
+const OrbitScene = lazy(() => import('@/components/OrbitScene'));
 
 type Mode = 'light' | 'dark';
+type Filter = 'All projects' | 'Agentic AI' | 'Vision & audio' | 'Web products';
 
-function OpeningAnimation({ onFinish }: { onFinish: () => void }) {
-  return <div className="intro-screen" aria-label="Opening animation">
-    <div className="intro-top"><span>P / AI</span><span>PORTFOLIO · 2026</span></div>
-    <div className="intro-center"><span className="intro-kicker">BUILDING WHAT COMES NEXT</span><strong>PREETHAM<br /><em>H S.</em></strong><span className="intro-role">AI / ML ENGINEER</span></div>
-    <div className="intro-bottom"><span className="intro-progress" /><span>IDEAS INTO INTELLIGENCE</span></div>
-    <button className="intro-skip" type="button" onClick={onFinish}>Skip intro</button>
-  </div>;
-}
+const navLinks = [
+  ['Work', '#work'], ['Experience', '#experience'], ['About', '#about'],
+  ['Skills', '#skills'], ['Credentials', '#credentials'], ['Contact', '#contact'],
+];
 
-function Header({ mode, onToggleTheme }: { mode: Mode; onToggleTheme: () => void }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const resolvedDark = mode === 'dark';
+const projectStyles: Partial<Record<string, { icon: LucideIcon; color: string; filter: Exclude<Filter, 'All projects'> }>> = {
+  apie: { icon: MonitorCog, color: 'violet', filter: 'Agentic AI' },
+  'village-health': { icon: Mic, color: 'mint', filter: 'Agentic AI' },
+  'document-intelligence': { icon: FileSearch, color: 'sky', filter: 'Agentic AI' },
+  'audio-denoiser': { icon: AudioLines, color: 'rose', filter: 'Vision & audio' },
+  'gaze-estimation': { icon: Eye, color: 'sky', filter: 'Vision & audio' },
+  'f1-prediction': { icon: Flag, color: 'rose', filter: 'Web products' },
+  'mental-wellness': { icon: HeartHandshake, color: 'mint', filter: 'Web products' },
+  'thermal-rgb': { icon: ScanLine, color: 'violet', filter: 'Vision & audio' },
+};
 
-  useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
-    };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, []);
+const filters: Filter[] = ['All projects', 'Agentic AI', 'Vision & audio', 'Web products'];
+const resume = '/Preetham_HS_Resume.pdf';
+const email = 'preetham.achar30@gmail.com';
+const github = 'https://github.com/preetham-hs-2005';
+const linkedin = 'https://www.linkedin.com/in/preetham-h-s-831a30299';
 
-  return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <a className="wordmark" href="#top" aria-label="Preetham H S, back to top">
-          <span className="wordmark-mark" aria-hidden="true">P.</span>
-          <span>PREETHAM H S</span>
-        </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navLinks.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
-        </nav>
-        <div className="header-actions">
-          <button className="icon-button theme-toggle" type="button" onClick={onToggleTheme}
-            aria-label={`Switch to ${resolvedDark ? 'light' : 'dark'} mode`} title={`Switch to ${resolvedDark ? 'light' : 'dark'} mode`}>
-            {resolvedDark ? <Sun size={19} /> : <Moon size={19} />}
-          </button>
-          <a className="header-contact" href="mailto:preetham.achar30@gmail.com">Let's talk <ArrowUpRight size={15} /></a>
-          <button className="icon-button menu-toggle" type="button" onClick={() => setMenuOpen(open => !open)}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation">
-            {menuOpen ? <X size={21} /> : <Menu size={21} />}
-          </button>
-        </div>
+function Header({ mode, onTheme }: { mode: Mode; onTheme: () => void }) {
+  const [open, setOpen] = useState(false);
+
+  return <header className="site-header" onKeyDown={event => {
+    if (event.key === 'Escape' && open) {
+      setOpen(false);
+      event.currentTarget.querySelector<HTMLButtonElement>('.menu-toggle')?.focus();
+    }
+  }}>
+    <div className="shell header-inner">
+      <a className="brand" href="#top" onClick={() => setOpen(false)}><span aria-hidden="true">P<span>.</span></span> Preetham H S</a>
+      <nav className={`main-nav${open ? ' is-open' : ''}`} id="main-nav" aria-label="Main navigation">
+        {navLinks.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+      </nav>
+      <div className="header-actions">
+        <button type="button" className="icon-button" onClick={onTheme} aria-label={`Switch to ${mode === 'dark' ? 'light' : 'dark'} mode`}>
+          {mode === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+        <button type="button" className="icon-button menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(value => !value)} aria-expanded={open} aria-controls="main-nav">
+          {open ? <X size={21} /> : <Menu size={21} />}
+        </button>
       </div>
-      {menuOpen && (
-        <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
-          {navLinks.map(link => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}<ArrowUpRight size={16} /></a>)}
-        </nav>
-      )}
-    </header>
-  );
-}
-
-function SectionHeading({ index, eyebrow, title, description, id }: { index: string; eyebrow: string; title: string; description?: string; id: string }) {
-  return (
-    <div className="section-heading" data-reveal>
-      <div className="section-meta"><span>{index} / 06</span><span>{eyebrow}</span></div>
-      <div className="section-heading-main"><h2 id={id}>{title}</h2>{description && <p>{description}</p>}</div>
     </div>
-  );
+  </header>;
 }
 
 function Hero() {
-  return (
-    <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="container hero-inner">
-        <div className="hero-intro"><span className="availability-dot" /> OPEN TO AI/ML OPPORTUNITIES <span className="hero-intro-end">BENGALURU, INDIA · 2026</span></div>
-        <div className="hero-stage">
-          <div className="hero-orbit" aria-hidden="true">
-            <span className="orbit-ring orbit-ring-one" /><span className="orbit-ring orbit-ring-two" />
-            <span className="orbit-core">P / AI</span><span className="orbit-label orbit-label-top">THINK</span><span className="orbit-label orbit-label-bottom">BUILD</span>
-          </div>
-          <h1 id="hero-title"><span className="hero-line"><span>IDEAS INTO</span></span><span className="hero-line"><span className="hero-outline">INTELLIGENCE.</span></span><span className="hero-line"><span>AI INTO <em>ACTION.</em></span></span></h1>
+  return <section className="hero" id="top" aria-labelledby="hero-title">
+    <div className="shell hero-grid">
+      <div className="hero-copy">
+        <p className="availability"><span /> Open to AI/ML opportunities</p>
+        <h1 id="hero-title">Preetham<br /><em>H S.</em></h1>
+        <p className="hero-role">AI / ML Engineer</p>
+        <p className="hero-description">I build LLM agents, computer vision models, and full-stack tools that put machine learning to work.</p>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#work">Explore my work <ArrowDown size={18} /></a>
+          <a className="button button-quiet" href={resume} download>Résumé <Download size={18} /></a>
         </div>
-        <div className="hero-lower">
-          <div className="hero-identity">
-            <div className="portrait-frame"><img src="/preetham-portrait-2026.png" alt="Portrait of Preetham H S" width="1099" height="1431" fetchPriority="high" /></div>
-            <div><span className="identity-label">HI, I'M PREETHAM H S</span><p>I build LLM agents, NLP pipelines, and computer vision models, from local Windows tools to cloud applications.</p></div>
-          </div>
-          <div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <ArrowUpRight size={18} /></a><a className="button button-outline" href="/Preetham_HS_Resume.pdf" download>Download latest résumé <Download size={17} /></a></div>
-        </div>
-        <div className="hero-baseline"><span>AI/ML ENGINEER · BUILDER · PROBLEM SOLVER</span><a href="#work">SCROLL TO EXPLORE <ArrowDown size={15} /></a></div>
       </div>
-    </section>
-  );
+      <div className="hero-art">
+        <Suspense fallback={<div className="orbit-placeholder" aria-hidden="true" />}><OrbitScene /></Suspense>
+      </div>
+      <div className="hero-footer"><span><MapPin size={14} /> Bengaluru, India</span><a href="#work">Selected work <ArrowRight size={15} /></a></div>
+    </div>
+  </section>;
 }
 
-function Marquee() {
-  const words = ['AGENTIC AI', 'COMPUTER VISION', 'FULL-STACK SYSTEMS', 'REAL-WORLD IMPACT'];
-  return <div className="marquee" aria-label={words.join(', ')}><div className="marquee-track" aria-hidden="true">{[0, 1].map(copy => <div className="marquee-set" key={copy}>{words.map(word => <span key={word}>{word}<b>✳</b></span>)}</div>)}</div></div>;
-}
-
-function ProjectLinks({ project }: { project: Project }) {
-  if (!project.source && !project.demo) return null;
-
-  return <div className="project-links">
-    {project.source && <a href={project.source} target="_blank" rel="noopener noreferrer" aria-label={`View source for ${project.title}`}>Source <ArrowUpRight size={15} /></a>}
-    {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Open live demo for ${project.title}`}>Live site <ArrowUpRight size={15} /></a>}
+function SectionHeading({ label, title, id, children }: { label: string; title: string; id: string; children?: ReactNode }) {
+  return <div className="section-heading">
+    <div><p className="eyebrow">{label}</p><h2 id={id}>{title}</h2></div>
+    {children && <p className="section-description">{children}</p>}
   </div>;
 }
 
-const projectIcons: Partial<Record<string, LucideIcon>> = {
-  apie: MonitorCog,
-  'village-health': Mic,
-  'document-intelligence': FileSearch,
-  'audio-denoiser': AudioLines,
-  'gaze-estimation': Eye,
-  'f1-prediction': Flag,
-  'mental-wellness': HeartHandshake,
-  'thermal-rgb': ScanLine,
-};
+function Tags({ items }: { items: string[] }) {
+  return <ul className="tags" role="list">{items.map(item => <li key={item}>{item}</li>)}</ul>;
+}
 
-function ProjectEntry({ project }: { project: Project }) {
-  const Icon = projectIcons[project.id];
+function tiltCard(event: PointerEvent<HTMLDivElement>) {
+  if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const card = event.currentTarget;
+  const { left, top, width, height } = card.getBoundingClientRect();
+  card.style.setProperty('--tilt-x', `${((event.clientY - top) / height - 0.5) * -13}deg`);
+  card.style.setProperty('--tilt-y', `${((event.clientX - left) / width - 0.5) * 13}deg`);
+}
 
-  return <article className="project-entry" id={project.id} aria-labelledby={`${project.id}-title`}>
-    <header className="project-entry-header">
-      <div className="project-icon" aria-hidden="true">{Icon && <Icon size={23} strokeWidth={1.65} />}</div>
-      <div>
-        <p className="project-category">{project.category}</p>
-        <h3 id={`${project.id}-title`}>{project.title}</h3>
-      </div>
-    </header>
-    <p className="project-summary">{project.summary}</p>
-    <p className="project-contribution">{project.contribution}</p>
-    <div className="project-result">
-      <span>Result</span>
-      <p>{project.outcome}</p>
+function ProjectCard({ project }: { project: Project }) {
+  const style = projectStyles[project.id];
+  const Icon = style?.icon ?? MonitorCog;
+
+  return <article className="project-card" id={project.id} aria-labelledby={`${project.id}-title`}>
+    <div className="project-visual" data-color={style?.color ?? 'violet'} aria-hidden="true" onPointerMove={tiltCard} onPointerLeave={event => {
+      event.currentTarget.style.removeProperty('--tilt-x');
+      event.currentTarget.style.removeProperty('--tilt-y');
+    }}>
+      <div className="project-object"><span /><span /><div><Icon size={37} strokeWidth={1.4} /></div></div>
     </div>
-    <footer className="project-entry-footer">
-      <ul className="tag-list project-stack" role="list" aria-label="Technologies used">
-        {project.stack.map(item => <li key={item}><span>{item}</span></li>)}
-      </ul>
-      <ProjectLinks project={project} />
-    </footer>
+    <div className="project-content">
+      <p className="project-category">{project.category}</p>
+      <h3 id={`${project.id}-title`}>{project.title}</h3>
+      <p className="project-summary">{project.summary}</p>
+      <p className="project-detail">{project.contribution}</p>
+      <p className="project-result">{project.outcome}</p>
+      <div className="project-footer">
+        <Tags items={project.stack} />
+        {(project.source || project.demo) && <div className="project-links">
+          {project.source && <a href={project.source} target="_blank" rel="noopener noreferrer" aria-label={`Source code for ${project.title}`}><Github size={17} /> Source <ArrowUpRight size={14} /></a>}
+          {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Live site for ${project.title}`}>Live site <ArrowUpRight size={14} /></a>}
+        </div>}
+      </div>
+    </div>
   </article>;
 }
 
 function Work() {
-  return <section className="section work-section" id="work" aria-labelledby="work-heading">
-    <div className="container">
-      <SectionHeading id="work-heading" index="01" eyebrow="Portfolio" title="Projects." />
-      <div className="project-directory">
-        <nav className="project-index" aria-label="Jump to a project">
-          <p>Jump to a project</p>
-          <ul role="list">
-            {projects.map(project => <li key={project.id}>
-              <a href={`#${project.id}`}>{project.title} <ArrowDown size={15} aria-hidden="true" /></a>
-            </li>)}
-          </ul>
-        </nav>
-        <div className="project-entries">
-          {projects.map(project => <ProjectEntry key={project.id} project={project} />)}
-        </div>
+  const [filter, setFilter] = useState<Filter>('All projects');
+  useEffect(() => {
+    const showLinkedProject = () => {
+      const id = location.hash.slice(1);
+      if (!projects.some(project => project.id === id) || document.getElementById(id)) return;
+      setFilter('All projects');
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    };
+    window.addEventListener('hashchange', showLinkedProject);
+    return () => window.removeEventListener('hashchange', showLinkedProject);
+  }, []);
+  const visibleProjects = projects.filter(project =>
+    filter === 'All projects' || projectStyles[project.id]?.filter === filter);
+
+  return <section className="section shell" id="work" aria-labelledby="work-title">
+    <SectionHeading label="Portfolio" title="Selected work." id="work-title">Agentic systems, applied ML, and the products built around them.</SectionHeading>
+    <div className="filter-bar">
+      <div className="filters" role="group" aria-label="Filter projects">
+        {filters.map(item => <button type="button" key={item} aria-pressed={item === filter} onClick={() => setFilter(item)}>{item}</button>)}
       </div>
+      <p role="status">{visibleProjects.length} projects</p>
+    </div>
+    <div className="project-grid">
+      {visibleProjects.map(project => <ProjectCard key={project.id} project={project} />)}
     </div>
   </section>;
 }
 
 function Experience() {
-  return <section className="section" id="experience" aria-labelledby="experience-heading"><div className="container">
-    <SectionHeading id="experience-heading" index="02" eyebrow="Experience" title="Learning by building." description="From production-facing AI workflows to model development and full-stack delivery." />
-    <div className="experience-list">{experience.map((item, index) => <article className="experience-row" data-reveal key={item.company}>
-      <div className="experience-index">{String(index + 1).padStart(2, '0')}</div>
-      <div className="experience-title"><h3>{item.role}</h3><p>{item.company} · {item.place}</p></div>
-      <div className="experience-detail"><time>{item.date}</time><p>{item.description}</p><div className="tag-list">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
-    </article>)}</div>
-  </div></section>;
+  return <section className="section section-band" id="experience" aria-labelledby="experience-title">
+    <div className="shell">
+      <SectionHeading label="Experience" title="From model to product." id="experience-title">My work across agent orchestration, NLP, and full-stack delivery.</SectionHeading>
+      <div className="timeline">
+        {experience.map(item => <article key={item.company} className="timeline-entry">
+          <div className="timeline-time"><span>{item.date}</span><span>{item.place}</span></div>
+          <div><p className="company">{item.company}</p><h3>{item.role}</h3><p>{item.description}</p><Tags items={item.tags} /></div>
+        </article>)}
+      </div>
+    </div>
+  </section>;
 }
 
 function About() {
-  return <section className="section about-section" id="about" aria-labelledby="about-heading"><div className="container">
-    <SectionHeading id="about-heading" index="03" eyebrow="About" title="Curious about the whole system." />
-    <div className="about-grid" data-reveal>
-      <div className="about-statement"><p>I like the point where research becomes something a person can actually use.</p><span className="accent-line" /></div>
-      <div className="about-detail"><p>My work spans LLM agents, machine learning, vision, backend engineering, and product interfaces. I care about the details that make a system reliable: clear workflows, useful evaluation, and thoughtful human control.</p><p>I'm in my seventh semester studying Artificial Intelligence and Machine Learning at BNM Institute of Technology in Bengaluru. I graduate in 2027 and currently hold a 9.0/10 CGPA.</p><a className="text-link" href="mailto:preetham.achar30@gmail.com">Start a conversation <ArrowUpRight size={17} /></a></div>
+  return <section className="section shell about" id="about" aria-labelledby="about-title">
+    <div className="about-photo"><img src="/preetham-portrait-2026.png" alt="Preetham H S" width="1099" height="1431" loading="lazy" /></div>
+    <div>
+      <SectionHeading label="About" title="Hi, I’m Preetham." id="about-title" />
+      <p className="about-lead">I like working across the whole AI system, from evaluating a model to designing the interface people use.</p>
+      <p>I’m studying Artificial Intelligence and Machine Learning at BNM Institute of Technology in Bengaluru. I graduate in 2027 and currently hold a 9.0/10 CGPA.</p>
+      <a className="text-link" href={resume} download>Download résumé <Download size={16} /></a>
     </div>
-    <div className="education-strip"><span>EDUCATION</span><strong>B.E. Artificial Intelligence & Machine Learning</strong><span>BNM Institute of Technology · 2023—2027</span></div>
-  </div></section>;
+  </section>;
 }
 
 function Skills() {
-  return <section className="section skills-section" id="skills" aria-labelledby="skills-heading"><div className="container">
-    <SectionHeading id="skills-heading" index="04" eyebrow="Technical skills" title="My working toolkit." description="Six disciplines from my resume, covering the path from models and data to APIs and deployment." />
-    <div className="skills-index">{skillGroups.map((group, index) => <div className="skill-row" data-reveal key={group.title}>
-      <span className="skill-number">{String(index + 1).padStart(2, '0')}</span>
-      <h3>{group.title}</h3>
-      <ul aria-label={`${group.title} skills`}>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
-    </div>)}</div>
-  </div></section>;
+  return <section className="section section-band" id="skills" aria-labelledby="skills-title">
+    <div className="shell">
+      <SectionHeading label="Skills" title="Technical toolkit." id="skills-title" />
+      <div className="skills-grid">{skillGroups.map(group => <article key={group.title}>
+        <h3>{group.title}</h3><Tags items={group.items} />
+      </article>)}</div>
+    </div>
+  </section>;
 }
 
 function Credentials() {
-  return <section className="section credentials-section" id="credentials" aria-labelledby="credentials-heading"><div className="container">
-    <SectionHeading id="credentials-heading" index="05" eyebrow="Beyond the projects" title="Recognition & learning." description="Hackathons, technical training, and the habit of continuing to learn." />
-    <div className="credentials-grid" data-reveal>
-      <div><h3 className="list-label">Achievements</h3><div className="credential-list">{achievements.map(item => <div className="credential-row" key={item.name}><strong>{item.name}</strong><span>{item.detail}</span></div>)}</div></div>
+  return <section className="section shell" id="credentials" aria-labelledby="credentials-title">
+    <SectionHeading label="Credentials" title="Certification & recognition." id="credentials-title" />
+    <div className="credentials-grid">
       <div>
-        <h3 className="list-label">Certifications & training</h3>
-        <div className="credential-list">
-          {certifications.map(item => <div className="credential-row" key={item.name}>
-            <strong>{item.name}</strong>
-            {item.verificationUrl
-              ? <a className="credential-verify" href={item.verificationUrl} target="_blank" rel="noopener noreferrer" aria-label={`Verify ${item.name} from ${item.issuer} on Credly`}>
-                  {item.issuer} · Verify <ArrowUpRight size={13} aria-hidden="true" />
-                </a>
-              : <span>{item.issuer}</span>}
-          </div>)}
-        </div>
+        <h3>Certifications & training</h3>
+        <ul className="credential-list" role="list">
+          {certifications.map(item => <li key={item.name}>
+            <Award size={20} aria-hidden="true" />
+            <div><strong>{item.name}</strong><span>{item.issuer}</span></div>
+            {item.verificationUrl && <a href={item.verificationUrl} target="_blank" rel="noopener noreferrer" aria-label={`Verify ${item.name} on Credly`}>Verify <ArrowUpRight size={15} /></a>}
+          </li>)}
+        </ul>
+      </div>
+      <div>
+        <h3>Achievements</h3>
+        <ul className="credential-list" role="list">
+          {achievements.map(item => <li key={item.name}><div><strong>{item.name}</strong><span>{item.detail}</span></div></li>)}
+        </ul>
       </div>
     </div>
-  </div></section>;
+  </section>;
 }
 
 function Contact() {
-  return <section className="section contact-section" id="contact" aria-labelledby="contact-heading"><div className="container">
-    <SectionHeading id="contact-heading" index="06" eyebrow="Get in touch" title="Let's make something matter." />
-    <div className="contact-grid" data-reveal><div><p>I'm open to AI/ML opportunities and conversations about useful, ambitious products. If my work resonates with you, I'd love to hear what you're building.</p><div className="contact-location"><MapPin size={16} /> Bengaluru, India</div></div><div className="contact-actions"><a className="contact-email" href="mailto:preetham.achar30@gmail.com">preetham.achar30@gmail.com <ArrowUpRight size={25} /></a><div className="contact-links"><a href="https://github.com/preetham-hs-2005" target="_blank" rel="noopener noreferrer"><Github size={18} /> GitHub</a><a href="https://www.linkedin.com/in/preetham-h-s-831a30299" target="_blank" rel="noopener noreferrer"><Linkedin size={18} /> LinkedIn</a><a href="/Preetham_HS_Resume.pdf" download><Download size={18} /> Download latest résumé</a></div></div></div>
-  </div></section>;
-}
-
-function Footer() {
-  return <footer className="site-footer"><div className="container footer-inner"><span>© {new Date().getFullYear()} Preetham H S</span><span>Designed and built with intention.</span><a href="#top">Back to top <ArrowUpRight size={15} /></a></div></footer>;
+  return <footer className="contact" id="contact" aria-labelledby="contact-title">
+    <div className="shell">
+      <p className="eyebrow">Contact</p>
+      <h2 id="contact-title">Let’s work<br />together<span>.</span></h2>
+      <a className="contact-email" href={`mailto:${email}`}><Mail size={19} /> {email} <ArrowUpRight size={18} /></a>
+      <div className="footer-bottom">
+        <div className="social-links">
+          <a href={github} target="_blank" rel="noopener noreferrer"><Github size={17} /> GitHub</a>
+          <a href={linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} /> LinkedIn</a>
+          <a href={resume} download><Download size={17} /> Résumé</a>
+        </div>
+        <a className="back-top" href="#top">Back to top <ArrowUpRight size={16} /></a>
+      </div>
+    </div>
+  </footer>;
 }
 
 export default function Home({ initialMode }: { initialMode: Mode }) {
-  const [mode, setMode] = useState<Mode>(initialMode);
-  const [showIntro, setShowIntro] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-  useEffect(() => {
-    if (!showIntro) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const timer = window.setTimeout(() => setShowIntro(false), 1900);
-    return () => { window.clearTimeout(timer); document.body.style.overflow = previousOverflow; };
-  }, [showIntro]);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const progress = document.querySelector<HTMLElement>('.scroll-progress');
-    const updateProgress = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress) progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-    };
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-
-    let observer: IntersectionObserver | undefined;
-    if (!reducedMotion && 'IntersectionObserver' in window) {
-      document.body.classList.add('motion-ready');
-      observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer?.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px 32px 0px' });
-      document.querySelectorAll('[data-reveal]').forEach(element => observer?.observe(element));
-    }
-    return () => { observer?.disconnect(); document.body.classList.remove('motion-ready'); window.removeEventListener('scroll', updateProgress); };
-  }, []);
-
+  const [mode, setMode] = useState(initialMode);
   const toggleTheme = () => {
     const next = mode === 'dark' ? 'light' : 'dark';
     setMode(next);
@@ -287,12 +244,15 @@ export default function Home({ initialMode }: { initialMode: Mode }) {
     localStorage.setItem('portfolio-theme', next);
   };
 
+  useEffect(() => {
+    if (!location.hash) return;
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
   return <>
-    {showIntro && <OpeningAnimation onFinish={() => setShowIntro(false)} />}
     <a className="skip-link" href="#main">Skip to content</a>
-    <div className="scroll-progress" aria-hidden="true" />
-    <Header mode={mode} onToggleTheme={toggleTheme} />
-    <main id="main"><Hero /><Marquee /><Work /><Experience /><About /><Skills /><Credentials /><Contact /></main>
-    <Footer />
+    <Header mode={mode} onTheme={toggleTheme} />
+    <main id="main" tabIndex={-1}><Hero /><Work /><Experience /><About /><Skills /><Credentials /></main>
+    <Contact />
   </>;
 }
