@@ -87,7 +87,7 @@ function Hero() {
             <span className="orbit-ring orbit-ring-one" /><span className="orbit-ring orbit-ring-two" />
             <span className="orbit-core">P / AI</span><span className="orbit-label orbit-label-top">THINK</span><span className="orbit-label orbit-label-bottom">BUILD</span>
           </div>
-          <h1 id="hero-title"><span className="hero-line"><span>IDEAS INTO</span></span><span className="hero-line"><span className="hero-outline">INTELLIGENCE.</span></span><span className="hero-line"><span>AI INTO <em>ACTION.</em></span></span></h1>
+          <h1 id="hero-title"><span className="hero-line"><span>IDEAS INTO</span></span><span className="hero-line"><span className="hero-accent">INTELLIGENCE.</span></span><span className="hero-line"><span>AI INTO <em>ACTION.</em></span></span></h1>
         </div>
         <div className="hero-lower">
           <div className="hero-identity">
