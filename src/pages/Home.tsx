@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDown, ArrowUpRight, Download, Github, Linkedin,
   MapPin, Menu, Moon, Sun, X,
@@ -107,49 +107,79 @@ function Marquee() {
   return <div className="marquee" aria-label={words.join(', ')}><div className="marquee-track" aria-hidden="true">{[0, 1].map(copy => <div className="marquee-set" key={copy}>{words.map(word => <span key={word}>{word}<b>✳</b></span>)}</div>)}</div></div>;
 }
 
-function ProjectArt({ id, number }: { id: string; number: string }) {
-  const motifs: Record<string, string> = {
-    apie: 'M42 116 Q118 15 194 116 T346 116 M52 68 Q118 170 194 68 T336 68',
-    'village-health': 'M20 92 H62 L78 42 L98 143 L120 70 L141 109 L163 27 L184 154 L204 82 L226 111 L243 54 L262 92 H380',
-    'document-intelligence': 'M55 32 H182 V144 H55 Z M111 20 H248 V132 H182 M179 44 H318 V157 H248',
-    'audio-denoiser': 'M20 94 Q39 94 50 54 Q60 155 74 94 Q88 12 101 94 Q117 179 129 94 Q143 36 158 94 Q170 153 187 94 Q203 6 218 94 Q234 164 249 94 Q264 36 280 94 Q299 136 312 94 Q330 58 346 94 H380',
-    'gaze-estimation': 'M35 92 Q200 -22 365 92 Q200 206 35 92 Z M200 92 m-48 0 a48 48 0 1 0 96 0 a48 48 0 1 0 -96 0',
-    'f1-prediction': 'M44 130 L112 130 L112 44 L200 44 L200 100 L286 100 L286 43 L355 43 M44 130 Q60 162 91 150',
-    'mental-wellness': 'M22 98 H100 L118 64 L142 132 L166 43 L189 154 L215 80 L237 105 H380',
-    'thermal-rgb': 'M62 124 Q45 54 105 38 Q170 14 196 79 Q218 139 272 130 Q348 102 339 44 M61 141 Q153 125 185 163 Q223 191 337 143',
-  };
-  return <div className={`project-art art-${id}`} aria-hidden="true"><span className="art-coordinate">PHS / {number}</span><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet"><circle cx="200" cy="90" r="69" className="art-circle" /><circle cx="200" cy="90" r="25" className="art-circle art-circle-inner" /><path d={motifs[id]} className="art-path" /></svg><span className="art-corner">{id.replace(/-/g, ' ').toUpperCase()}</span></div>;
-}
-
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  return (
-    <article className="project-card" id={project.id} data-reveal onPointerMove={event => { if (event.pointerType !== 'mouse') return; const rect = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`); event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`); }}>
-      <ProjectArt id={project.id} number={String(index + 1).padStart(2, '0')} />
-      <div className="project-top"><span className="project-number">{String(index + 1).padStart(2, '0')}</span><span className="project-category">{project.category}</span></div>
-      <div className="project-body">
-        <h3>{project.title}</h3>
-        <p className="project-summary">{project.summary}</p>
-        <p className="project-contribution">{project.contribution}</p>
-      </div>
-      <div className="project-bottom">
-        <div className="project-outcome"><span>OUTCOME / STATUS</span><p>{project.outcome}</p></div>
-        <div className="tag-list" aria-label="Technologies used">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
-        {(project.source || project.demo) && <div className="project-links">
-          {project.source && <a href={project.source} target="_blank" rel="noopener noreferrer" aria-label={`View source for ${project.title}`}>Source <ArrowUpRight size={15} /></a>}
-          {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Open live demo for ${project.title}`}>Live site <ArrowUpRight size={15} /></a>}
-        </div>}
-      </div>
-    </article>
-  );
-}
-
 function Work() {
-  return <section className="section work-section" id="work" aria-labelledby="work-heading">
-    <div className="container">
-      <SectionHeading id="work-heading" index="01" eyebrow="Selected work" title="Built to be useful." description="Eight projects across agentic AI, computer vision, health, and full-stack products. Each one reflects a different problem worth solving." />
-      <div className="project-grid">{projects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}</div>
-    </div>
-  </section>;
+  const findLinkedProject = () => projects.find(project => `#${project.id}` === window.location.hash);
+  const [selected, setSelected] = useState<Project | undefined>(findLinkedProject);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<string | null>(null);
+
+  useEffect(() => {
+    const followLink = () => setSelected(findLinkedProject());
+    window.addEventListener('hashchange', followLink);
+    return () => window.removeEventListener('hashchange', followLink);
+  }, []);
+
+  useEffect(() => {
+    if (selected && !dialog.current?.open) dialog.current?.showModal();
+    if (!selected && dialog.current?.open) dialog.current.close();
+  }, [selected]);
+
+  function closeProject() {
+    if (opener.current === selected?.id) {
+      opener.current = null;
+      window.history.back();
+    } else {
+      window.history.replaceState(window.history.state, '', '#work');
+      setSelected(undefined);
+      document.getElementById('work')?.scrollIntoView();
+    }
+  }
+
+  return (
+    <section className="section work-section" id="work" aria-labelledby="work-heading">
+      <div className="container">
+        <header className="gallery-heading">
+          <h2 id="work-heading">Selected <em>projects.</em></h2>
+          <span>{projects.length} projects</span>
+        </header>
+        <div className="project-gallery">
+          {projects.map(project => (
+            <article key={project.id} className="gallery-card">
+              <div className="gallery-cover">
+                <img src={`/projects/${project.id}.webp`} alt="" loading="lazy" width="512" height="384" />
+                <span className="gallery-arrow" aria-hidden="true"><ArrowUpRight size={21} /></span>
+              </div>
+              <p className="gallery-category">{project.category}</p>
+              <h3><a href={`#${project.id}`} aria-haspopup="dialog" onClick={() => { opener.current = project.id; }}>{project.title}</a></h3>
+              <p className="gallery-summary">{project.summary}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+      <dialog ref={dialog} className="project-dialog" aria-labelledby="project-dialog-title"
+        onCancel={event => { event.preventDefault(); closeProject(); }}
+        onClick={event => { if (event.target === event.currentTarget) closeProject(); }}>
+        {selected && <div className="project-sheet">
+          <div className="sheet-cover">
+            <img src={`/projects/${selected.id}.webp`} alt="" />
+            <button type="button" className="sheet-close" onClick={closeProject} autoFocus aria-label="Close project"><X size={21} /></button>
+          </div>
+          <div className="sheet-body">
+            <p className="gallery-category">{selected.category}</p>
+            <h2 id="project-dialog-title">{selected.title}</h2>
+            <p className="sheet-intro">{selected.summary}</p>
+            <h3>Implementation</h3><p>{selected.contribution}</p>
+            <h3>Outcome</h3><p>{selected.outcome}</p>
+            <div className="tag-list" aria-label="Technologies used">{selected.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
+            {(selected.source || selected.demo) && <div className="sheet-links">
+              {selected.source && <a href={selected.source} target="_blank" rel="noopener noreferrer"><Github size={16} /> Source code</a>}
+              {selected.demo && <a href={selected.demo} target="_blank" rel="noopener noreferrer">Live site <ArrowUpRight size={16} /></a>}
+            </div>}
+          </div>
+        </div>}
+      </dialog>
+    </section>
+  );
 }
 
 function Experience() {
@@ -158,7 +188,9 @@ function Experience() {
     <div className="experience-list">{experience.map((item, index) => <article className="experience-row" data-reveal key={item.company}>
       <div className="experience-index">{String(index + 1).padStart(2, '0')}</div>
       <div className="experience-title"><h3>{item.role}</h3><p>{item.company} · {item.place}</p></div>
-      <div className="experience-detail"><time>{item.date}</time><p>{item.description}</p><div className="tag-list">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+      <div className="experience-detail"><time>{item.date}</time><p>{item.description}</p>
+        {item.highlights && <ul className="experience-highlights">{item.highlights.map(point => <li key={point}>{point}</li>)}</ul>}
+        <div className="tag-list">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
     </article>)}</div>
   </div></section>;
 }
@@ -168,7 +200,7 @@ function About() {
     <SectionHeading id="about-heading" index="03" eyebrow="About" title="Curious about the whole system." />
     <div className="about-grid" data-reveal>
       <div className="about-statement"><p>I like the point where research becomes something a person can actually use.</p><span className="accent-line" /></div>
-      <div className="about-detail"><p>My work spans LLM agents, machine learning, vision, backend engineering, and product interfaces. I care about the details that make a system reliable: clear workflows, useful evaluation, and thoughtful human control.</p><p>I'm in my seventh semester studying Artificial Intelligence and Machine Learning at BNM Institute of Technology in Bengaluru. I graduate in 2027 and currently hold a 9.0/10 CGPA.</p><a className="text-link" href="mailto:preetham.achar30@gmail.com">Start a conversation <ArrowUpRight size={17} /></a></div>
+      <div className="about-detail"><p>My work spans LLM agents, machine learning, vision, backend engineering, and product interfaces. I care about the details that make a system reliable: clear workflows, useful evaluation, and thoughtful human control.</p><p>I'm in the eighth semester of my B.E. in Artificial Intelligence and Machine Learning at BNM Institute of Technology in Bengaluru. My current CGPA is 8.9/10, and I expect to graduate in 2027.</p><a className="text-link" href="mailto:preetham.achar30@gmail.com">Start a conversation <ArrowUpRight size={17} /></a></div>
     </div>
     <div className="education-strip"><span>EDUCATION</span><strong>B.E. Artificial Intelligence & Machine Learning</strong><span>BNM Institute of Technology · 2023—2027</span></div>
   </div></section>;
@@ -190,7 +222,17 @@ function Credentials() {
     <SectionHeading id="credentials-heading" index="05" eyebrow="Beyond the projects" title="Recognition & learning." description="Hackathons, technical training, and the habit of continuing to learn." />
     <div className="credentials-grid" data-reveal>
       <div><h3 className="list-label">Achievements</h3><div className="credential-list">{achievements.map(item => <div className="credential-row" key={item.name}><strong>{item.name}</strong><span>{item.detail}</span></div>)}</div></div>
-      <div><h3 className="list-label">Certifications & training</h3><div className="credential-list">{certifications.map(item => <div className="credential-row" key={item.name}><strong>{item.name}</strong><span>{item.issuer}</span></div>)}</div><p className="credential-note">Credentials listed on the resume; verification links are not available here.</p></div>
+      <div>
+        <h3 className="list-label">Certifications &amp; training</h3>
+        <div className="credential-list">{certifications.map(item => (
+          <div className="credential-row" key={item.name}>
+            <div className="credential-name"><strong>{item.name}</strong>
+              {item.url && <div><a className="badge-link" href={item.url} target="_blank" rel="noopener noreferrer">View credential <ArrowUpRight size={14} /></a></div>}
+            </div>
+            <span>{item.issuer}</span>
+          </div>
+        ))}</div>
+      </div>
     </div>
   </div></section>;
 }

@@ -73,8 +73,13 @@ export const projects: Project[] = [
 export const experience = [
   {
     role: 'Internal Deployed Engineer Intern', company: 'Subhanu Technologies', date: 'Jul 2026 — Present', place: 'Bengaluru',
-    description: 'Built a five-agent HR onboarding workflow with Google ADK and automated business reporting with Vertex AI. Integrated BigQuery, AWS Cost Explorer, OpenAI, and Zoom billing through read-only Python MCP tools, PostgreSQL, and a React spend dashboard. Added milestone invoicing, payment tracking, SHA-256 integrity checks, and budget alerts on Cloud Run.',
-    tags: ['Google ADK', 'Vertex AI', 'MCP', 'PostgreSQL', 'React', 'Cloud Run'],
+    description: 'Led the ASV ERP migration from Firestore to FastAPI and PostgreSQL through Firebase Data Connect. Built reconciliation workflows that preserved the source records for tenants, roles, batches, and enrollments. Consolidated the ASV and SLH apps into one monorepo.',
+    highlights: [
+      'Built a five-agent HR onboarding workflow with Google ADK and regression checks. Used ADK 2.0 and Vertex AI to aggregate business data and generate reports.',
+      'Connected BigQuery, AWS Cost Explorer, OpenAI, and Zoom billing through read-only Python MCP tools. Built the PostgreSQL data layer and a React and TypeScript dashboard for tracking spend.',
+      'Delivered milestone invoicing, payment tracking, and SHA-256 integrity checks. Fixed double-counted charges and invoice-month filtering, and added Gmail budget alerts on Cloud Run.',
+    ],
+    tags: ['Google ADK', 'Vertex AI', 'MCP', 'FastAPI', 'PostgreSQL', 'Firebase Data Connect', 'React'],
   },
   {
     role: 'Software Engineer Intern — NLP / ML', company: 'Flying Stock Technologies', date: 'Mar 2025 — Apr 2025', place: 'Bengaluru',
@@ -98,6 +103,7 @@ export const skillGroups = [
 ];
 
 export const certifications = [
+  { name: 'Claude Certified Developer - Foundations', issuer: 'Anthropic', url: 'https://www.credly.com/badges/4b9dcf71-15d9-479f-ad0c-938302d124af' },
   { name: 'Generative AI for Software Development', issuer: 'IBM' },
   { name: 'Classifying Data using IBM Granite', issuer: 'IBM' },
   { name: 'API Fundamentals — Student Expert', issuer: 'Postman' },
