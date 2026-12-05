@@ -18,4 +18,3 @@
 /public/preetham-portrait-2026.png -filter -diff -merge -text
 /public/Preetham_HS_Resume.pdf -filter -diff -merge -text
 /public/projects/*.webp -filter -diff -merge -text
-/public/fonts/bodoni-moda-regular.woff2 -filter -diff -merge -text
